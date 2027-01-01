@@ -4,6 +4,8 @@ Library    Browser
 Library    Collections
 Library    DateTime
 Library    String
+Library    libs/planilha_massas.py
+Library    libs/gerador_massas.py
 
 *** Variables ***
 ${BASE_URL}    https://www.saucedemo.com/
