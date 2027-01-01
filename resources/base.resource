@@ -1,7 +1,6 @@
 *** Settings ***
 Documentation       Configurações globais do navegador e hooks de ciclo de vida das suítes.
 Library             Browser
-Library    DataDriver    file=../data/login_invalido.csv    encoding=utf-8    dialect=excel
 
 
 *** Variables ***
