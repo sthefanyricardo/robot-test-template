@@ -12,7 +12,8 @@ ${HEADLESS}     True
 *** Keywords ***
 Abrir Navegador
     [Documentation]    Inicia o navegador uma única vez por suíte.
-    New Browser    browser=${BROWSER}    headless=${HEADLESS}
+    [Arguments]    ${browser}=${BROWSER}    ${headless}=${HEADLESS}
+    New Browser    browser=${browser}    headless=${headless}
 
 Fechar Navegador
     [Documentation]    Encerra o navegador ao final da suíte.
@@ -20,8 +21,9 @@ Fechar Navegador
 
 Iniciar Sessao
     [Documentation]    Cria contexto e página isolados (cookies e storage limpos) para cada teste.
+    [Arguments]    ${url}=${BASE_URL}
     New Context
-    New Page    ${BASE_URL}
+    New Page    ${url}
 
 Encerrar Sessao
     [Documentation]    Fecha o contexto ao final do teste garantindo isolamento total entre cenários.
