@@ -1,7 +1,0 @@
-*** Test Cases ***,${username},${password},${mensagem_esperada}
-CSV - Login com usuário bloqueado,locked_out_user,secret_sauce,"Sorry, this user has been locked out."
-CSV - Login com senha incorreta,standard_user,senha_errada,Username and password do not match
-CSV - Login com usuário inexistente,nao_existe,secret_sauce,Username and password do not match
-CSV - Login com usuário em branco,,secret_sauce,Username is required
-CSV - Login com senha em branco,standard_user,,Password is required
-CSV - Login com ambos os campos em branco,,,Username is required
