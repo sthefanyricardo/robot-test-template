@@ -1,9 +1,9 @@
 *** Settings ***
-Documentation       Exemplo 2: Misturando teste normal e teste com [Template] inline na mesma suíte.
-Resource            ../resources/pages/login_page.resource
+Documentation    Exemplo 2: Misturando teste normal e teste com [Template] inline na mesma suíte.
+Resource    ../resources/keywords/kws_login.resource
 
-Suite Setup         Abrir Navegador
-Suite Teardown      Fechar Navegador
+Suite Setup       Abrir Navegador
+Suite Teardown    Fechar Navegador
 
 
 *** Test Cases ***
