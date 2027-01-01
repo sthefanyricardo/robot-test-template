@@ -2,7 +2,7 @@
 Documentation       Exemplo 3: Test Template alimentado por arquivo externo (.csv) usando DataDriver.
 ...                 Cada linha do arquivo data/login_invalido.csv gera dinamicamente um caso de teste.
 Resource            ../resources/pages/login_page.resource
-Library             DataDriver    file=../data/login_invalido.csv    encoding=utf-8    dialect=excel
+Library    DataDriver    file=../data/login_invalido.csv    encoding=utf-8    dialect=excel
 
 Suite Setup         Abrir Navegador
 Suite Teardown      Fechar Navegador
