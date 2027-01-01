@@ -1,12 +1,13 @@
 *** Settings ***
-Documentation       Exemplo 3: Test Template alimentado por arquivo externo (.csv) usando DataDriver.
-...                 Cada linha do arquivo data/login_invalido.csv gera dinamicamente um caso de teste.
-Resource            ../resources/pages/login_page.resource
+Documentation    Exemplo 3: Test Template alimentado por arquivo externo (.csv) usando DataDriver.
+...    Cada linha do arquivo data/login_invalido.csv gera dinamicamente um caso de teste.
+
+Resource    ../resources/keywords/kws_login.resource
 Library    DataDriver    file=../data/login_invalido.csv    encoding=utf-8    dialect=excel
 
-Suite Setup         Abrir Navegador
-Suite Teardown      Fechar Navegador
-Test Template       Validar Login Invalido Pelo CSV
+Suite Setup       Abrir Navegador
+Suite Teardown    Fechar Navegador
+Test Template     Validar Login Invalido Pelo CSV
 
 
 *** Test Cases ***
