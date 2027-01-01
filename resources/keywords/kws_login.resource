@@ -17,7 +17,6 @@ Validar Login Com Sucesso
 Validar Tentativa De Login Com Erro
     [Documentation]    Keyword usada como Template para cenários negativos de login.
     [Arguments]    ${username}    ${password}    ${mensagem_esperada}
-    Go To    ${BASE_URL}
     Realizar Login    ${username}    ${password}
     Get Text    ${MSG_ERROR}    contains    ${mensagem_esperada}
 
