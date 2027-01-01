@@ -3,8 +3,9 @@ Documentation    Page Object das telas de inventário, carrinho e checkout do Sa
 
 
 *** Variables ***
-${SELECT_ORDENACAO}         css=[data-test="product-sort-container"]
-${LINK_CARRINHO}            css=[data-test="shopping-cart-link"]
+${SELECT_ORDENACAO}                 css=[data-test="product-sort-container"]
+${BTN_ADICIONAR_PRODUTO_TEMPLATE}   xpath=//div[@class="inventory_item"][.//div[@data-test="inventory-item-name" and normalize-space()="{produto}"]]//button
+${LINK_CARRINHO}                    css=[data-test="shopping-cart-link"]
 ${BADGE_CARRINHO}           css=[data-test="shopping-cart-badge"]
 ${BTN_CHECKOUT}             css=[data-test="checkout"]
 ${INPUT_FIRST_NAME}         css=[data-test="firstName"]
