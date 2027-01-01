@@ -5,6 +5,8 @@ Resource    ../resources/keywords/kws_login.resource
 
 Suite Setup       Abrir Navegador
 Suite Teardown    Fechar Navegador
+Test Setup        Iniciar Sessao
+Test Teardown     Encerrar Sessao
 Test Template     Validar Tentativa De Login Com Erro
 
 
@@ -19,6 +21,5 @@ Login com ambos os campos em branco      ${EMPTY}           ${EMPTY}        User
 Deve realizar login com credenciais válidas
     [Tags]    smoke    positivo
     [Template]    NONE
-    Go To    ${BASE_URL}
     Realizar Login    standard_user    secret_sauce
     Validar Login Com Sucesso

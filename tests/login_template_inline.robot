@@ -4,12 +4,13 @@ Resource    ../resources/keywords/kws_login.resource
 
 Suite Setup       Abrir Navegador
 Suite Teardown    Fechar Navegador
+Test Setup        Iniciar Sessao
+Test Teardown     Encerrar Sessao
 
 
 *** Test Cases ***
 Deve realizar login com credenciais válidas
     [Tags]    smoke    positivo
-    Go To    ${BASE_URL}
     Realizar Login    standard_user    secret_sauce
     Validar Login Com Sucesso
 

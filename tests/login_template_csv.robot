@@ -7,6 +7,8 @@ Library    DataDriver    file=../resources/data/login_invalido.csv    encoding=u
 
 Suite Setup       Abrir Navegador
 Suite Teardown    Fechar Navegador
+Test Setup        Iniciar Sessao
+Test Teardown     Encerrar Sessao
 Test Template     Validar Login Invalido Pelo CSV
 
 
