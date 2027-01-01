@@ -18,6 +18,9 @@ Realizar Login
     Fill Text    ${INPUT_PASSWORD}    ${password}
     Click    ${BTN_LOGIN}
 
+Validar Login Com Sucesso
+    Get Text    ${TITLE_PRODUCTS}    ==    Products
+
 Validar Tentativa De Login Com Erro
     [Documentation]    Keyword usada como Template para cenários negativos de login.
     [Arguments]    ${username}    ${password}    ${mensagem_esperada}
@@ -25,5 +28,3 @@ Validar Tentativa De Login Com Erro
     Realizar Login    ${username}    ${password}
     Get Text    ${MSG_ERROR}    contains    ${mensagem_esperada}
 
-Validar Login Com Sucesso
-    Get Text    ${TITLE_PRODUCTS}    ==    Products
