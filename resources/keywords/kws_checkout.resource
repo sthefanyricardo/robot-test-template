@@ -1,8 +1,17 @@
 *** Settings ***
 Documentation    Keywords modulares do fluxo de Checkout orientadas a dicionários multi-abas (SRP + DRY).
+Library          Collections
+Library          String
+Library          ../libs/planilha_massas.py
 Resource         ../base.resource
 Resource         ./test_template/kws_login.resource
 Resource         ../pages/checkout_page.resource
+
+
+*** Variables ***
+${PLANILHA_TRABALHO}    ${EMPTY}
+&{AMBIENTE}             &{EMPTY}
+&{URLS}                 &{EMPTY}
 
 
 *** Keywords ***
