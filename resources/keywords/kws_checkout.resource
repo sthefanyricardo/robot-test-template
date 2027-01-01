@@ -1,6 +1,5 @@
 *** Settings ***
 Documentation    Keywords modulares do fluxo de Checkout orientadas a dicionários multi-abas (SRP + DRY).
-Library          ../libs/planilha_massas.py
 Resource         ../base.resource
 Resource         ./test_template/kws_login.resource
 Resource         ../pages/checkout_page.resource
@@ -8,7 +7,6 @@ Resource         ../pages/checkout_page.resource
 
 *** Keywords ***
 # --- Configuração da planilha e ciclo de vida da sessão ---
-
 Carregar Configuracoes Da Planilha
     [Documentation]    Cria a cópia de trabalho da planilha e carrega as abas fixas (Ambiente e URLs) em dicionários.
     [Arguments]    ${planilha_origem}    ${planilha_destino}
@@ -31,7 +29,6 @@ Iniciar Sessao Da Planilha
     Iniciar Sessao    url=${url}
 
 # --- Ações atômicas de negócio (1 responsabilidade por keyword) ---
-
 Autenticar Usuario Da Massa
     [Documentation]    Reutiliza Realizar Login de kws_login.resource e confirma entrada no inventário.
     [Arguments]    ${username}    ${password}
@@ -117,7 +114,6 @@ Validar Erro De Checkout E Coletar Outputs
     RETURN    ${outputs}
 
 # --- Orquestrador de alto nível ---
-
 Executar Fluxo De Massa Checkout
     [Documentation]    Orquestra o fluxo completo de checkout a partir do dicionário de inputs
     ...                e retorna o dicionário dinâmico de outputs coletados na tela.
