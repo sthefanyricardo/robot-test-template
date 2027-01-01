@@ -33,6 +33,8 @@ class GeradorMassas(SuiteVisitor):
                 name=f"{massa['id_massa']} - {massa['nome_cenario']}",
                 tags=massa["tags_lista"],
             )
+            test.setup.config(name="Iniciar Execucao Da Massa")
+            test.teardown.config(name="Finalizar Execucao Da Massa")
             test.body.create_keyword(
                 name="Executar Cenario De Massa",
                 args=[massa["id_massa"]],
