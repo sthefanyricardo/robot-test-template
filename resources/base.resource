@@ -1,12 +1,14 @@
 *** Settings ***
-Documentation       Configurações globais do navegador e hooks de ciclo de vida das suítes e testes.
-Library             Browser
-
+Documentation    Configurações globais do navegador e hooks de ciclo de vida das suítes e testes.
+Library    Browser
+Library    Collections
+Library    DateTime
+Library    String
 
 *** Variables ***
-${BASE_URL}     https://www.saucedemo.com/
-${BROWSER}      chromium
-${HEADLESS}     True
+${BASE_URL}    https://www.saucedemo.com/
+${BROWSER}     chromium
+${HEADLESS}    True
 
 
 *** Keywords ***
