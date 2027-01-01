@@ -1,0 +1,22 @@
+*** Settings ***
+Documentation       Exemplo 2: Misturando teste normal e teste com [Template] inline na mesma suíte.
+Resource            ../resources/pages/login_page.resource
+
+Suite Setup         Abrir Navegador
+Suite Teardown      Fechar Navegador
+
+
+*** Test Cases ***
+Deve realizar login com credenciais válidas
+    [Tags]    smoke    positivo
+    Go To    ${BASE_URL}
+    Realizar Login    standard_user    secret_sauce
+    Validar Login Com Sucesso
+
+Deve exibir erro para combinações inválidas de credenciais
+    [Tags]    regressao    negativo
+    [Template]    Validar Tentativa De Login Com Erro
+    locked_out_user    secret_sauce    Sorry, this user has been locked out.
+    standard_user      senha_errada    Username and password do not match
+    ${EMPTY}           secret_sauce    Username is required
+    standard_user      ${EMPTY}        Password is required
