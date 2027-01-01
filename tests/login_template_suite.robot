@@ -1,11 +1,11 @@
 *** Settings ***
-Documentation       Exemplo 1: Validações negativas de login usando Test Template no nível da suíte.
-...                 Cada linha em *** Test Cases *** gera um caso de teste independente no relatório.
-Resource            ../resources/pages/login_page.resource
+Documentation    Exemplo 1: Validações negativas de login usando Test Template no nível da suíte.
+...    Cada linha em *** Test Cases *** gera um caso de teste independente no relatório.
+Resource    ../resources/keywords/kws_login.resource
 
-Suite Setup         Abrir Navegador
-Suite Teardown      Fechar Navegador
-Test Template       Validar Tentativa De Login Com Erro
+Suite Setup       Abrir Navegador
+Suite Teardown    Fechar Navegador
+Test Template     Validar Tentativa De Login Com Erro
 
 
 *** Test Cases ***                       USERNAME           PASSWORD        MENSAGEM_ESPERADA
