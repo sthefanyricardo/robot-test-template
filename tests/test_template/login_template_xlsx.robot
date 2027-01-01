@@ -2,8 +2,8 @@
 Documentation    Exemplo 4: Test Template alimentado por arquivo Excel (.xlsx) usando DataDriver.
 ...    Cada linha da aba LoginInvalido em resources/data/login_invalido.xlsx gera dinamicamente um caso de teste.
 
-Resource    ../resources/keywords/kws_login.resource
-Library    DataDriver    file=../resources/data/login_invalido.xlsx    sheet_name=LoginInvalido
+Resource    ../../resources/keywords/test_template/kws_login.resource
+Library    DataDriver    file=../../resources/data/login_invalido.xlsx    sheet_name=LoginInvalido
 
 Suite Setup       Abrir Navegador
 Suite Teardown    Fechar Navegador
