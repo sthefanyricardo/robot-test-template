@@ -19,4 +19,6 @@ Validar Tentativa De Login Com Erro
     [Arguments]    ${username}    ${password}    ${mensagem_esperada}
     Realizar Login    ${username}    ${password}
     Get Text    ${MSG_ERROR}    contains    ${mensagem_esperada}
+    Click    ${BTN_CLOSE_ERROR}
+    Wait For Elements State    ${MSG_ERROR}    detached
 
