@@ -1,4 +1,4 @@
-# robot-template-saucedemo
+# robot-test-template
 
 Projeto prático de automação de testes web E2E em **Robot Framework** com **Browser Library (Playwright)** contra o e-commerce demo [SauceDemo](https://www.saucedemo.com/).
 
@@ -32,7 +32,7 @@ Focado em **testes funcionais E2E de jornada completa de compra** (login, ordena
 ## Estrutura do Projeto
 
 ```text
-robot-template-saucedemo/
+robot-test-template/
 ├── resources/
 │   ├── base.resource                       # Configuração do navegador e hooks (Setup/Teardown)
 │   ├── data/
