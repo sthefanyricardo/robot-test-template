@@ -1,6 +1,28 @@
 # robot-template-saucedemo
 
-Projeto de automação de testes em **Robot Framework** com **Browser Library (Playwright)** contra o site [SauceDemo](https://www.saucedemo.com/), demonstrando na prática abordagens de **Test Template / DataDriver** (`test_template/`) e modelos customizados com **planilha multi-abas em Python puro** (`test_template_customized/`).
+Projeto prático de automação de testes web E2E em **Robot Framework** com **Browser Library (Playwright)** contra o e-commerce demo [SauceDemo](https://www.saucedemo.com/).
+
+O objetivo do repositório é servir como guia comparativo e referência de arquitetura para **testes orientados a dados (Data-Driven Testing — DDT)**, evoluindo desde os recursos nativos de **Test Template** e **DataDriver** (`test_template/`) até modelos corporativos customizados com **planilha multi-abas, dicionários e leitura/escrita em Python puro** (`test_template_customized/`).
+
+## Abordagens e Tipos de Testes Realizados
+
+### 1. Test Template e DataDriver (`tests/test_template/`)
+Focado em **testes funcionais E2E de autenticação** (cenários positivos e negativos: login válido, usuário bloqueado, senha incorreta, usuário inexistente e campos obrigatórios em branco):
+- **`login_template_suite.robot`:** `Test Template` aplicado na suíte inteira (1 caso de teste por cenário no relatório) combinado com `[Template]    NONE` para manter um teste convencional positivo na mesma suíte.
+- **`login_template_inline.robot`:** mistura teste convencional com `[Template]` inline executando múltiplas combinações de dados dentro de um único teste (com continuação automática em caso de falha).
+- **`login_template_csv.robot`:** leitura de massa externa em **`.csv`** com `robotframework-datadriver`.
+- **`login_template_xlsx.robot`:** leitura de massa externa em **Excel (`.xlsx`)** com seleção de aba (`sheet_name`) e atribuição dinâmica de `[Tags]` por linha.
+
+### 2. Planilha Multi-abas com Python Puro (`tests/test_template_customized/`)
+Focado em **testes funcionais E2E de jornada completa de compra** (login, ordenação de produtos, inclusão de 1 ou 2 itens no carrinho e checkout — cobrindo cenários positivos de compra simples/múltipla e cenário negativo de CEP obrigatório), **sem usar `Test Template` nem `DataDriver`**:
+- Planilha estruturada em 4 abas carregadas como **dicionários** (`Resumo`, `Ambiente`, `URLs` e `Parametros`), com filtro `executar=SIM/NAO`, múltiplos inputs por massa e **gravação dinâmica de outputs variáveis** (criando colunas automaticamente pelo cabeçalho) + auditoria (`resultado`, `data_execucao`, `tempo_segundos`, `mensagem_erro`) em cópia de saída dentro de `results/`.
+- **`checkout_planilha_for.robot`:** orquestração via laço **`FOR` + `TRY / EXCEPT / FINALLY`** com `Run Keyword And Continue On Failure`.
+- **`checkout_planilha_prerun.robot`:** geração dinâmica de **1 Test Case independente por massa** via **`--prerunmodifier` (`SuiteVisitor`)** em Python, usando `${TEST STATUS}` e `${TEST MESSAGE}` nativos no `Test Teardown`.
+
+### Boas Práticas Aplicadas
+- **Arquitetura em camadas (DRY + SRP):** locators isolados em `resources/pages/`, keywords reutilizáveis e coesas em `resources/keywords/` e lógica de planilha em `resources/libs/`.
+- **Isolamento de sessão por teste:** navegador aberto 1 vez por suíte (`Suite Setup`/`Teardown`) e contexto isolado por teste (`New Context` + `New Page` / `Close Context` no `Test Setup`/`Teardown`).
+- **Prevenção de falsos positivos e evidências:** fechamento e verificação `detached` do alerta de erro entre iterações e captura de screenshots (`Take Screenshot`) embutidos automaticamente no `log.html`.
 
 ## Estrutura do Projeto
 
