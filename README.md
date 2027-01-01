@@ -7,19 +7,27 @@ Projeto de automação de testes em **Robot Framework** com **Browser Library (P
 ```text
 robot-template-saucedemo/
 ├── resources/
-│   ├── base.resource                # Configuração do navegador e hooks (Setup/Teardown)
+│   ├── base.resource                       # Configuração do navegador e hooks (Setup/Teardown)
 │   ├── data/
-│   │   ├── login_invalido.csv       # Massa de dados externa em CSV para DataDriver
-│   │   └── login_invalido.xlsx      # Massa de dados externa em Excel (.xlsx) para DataDriver
+│   │   ├── login_invalido.csv              # Massa externa em CSV (DataDriver)
+│   │   ├── login_invalido.xlsx             # Massa externa em Excel (DataDriver)
+│   │   └── massa_checkout_saucedemo.xlsx   # Planilha multi-abas (Resumo, Ambiente, URLs, Parametros)
 │   ├── keywords/
-│   │   └── kws_login.resource       # Keywords da tela de login + Keyword Template
+│   │   ├── kws_login.resource              # Keywords da tela de login + Keyword Template
+│   │   └── kws_checkout.resource           # Keywords orientadas a dicionários (inputs/outputs)
+│   ├── libs/
+│   │   ├── planilha_massas.py              # Biblioteca Python pura de leitura/escrita multi-abas
+│   │   └── gerador_massas.py               # Pre-run modifier (SuiteVisitor) para gerar testes por massa
 │   └── pages/
-│       └── login_page.resource      # Locators da tela de login
+│       ├── login_page.resource             # Locators da tela de login
+│       └── checkout_page.resource          # Locators de inventário, carrinho e checkout
 ├── tests/
-│   ├── login_template_suite.robot   # Exemplo 1: Test Template aplicado na suíte inteira
-│   ├── login_template_inline.robot  # Exemplo 2: [Template] inline misturado com teste normal
-│   ├── login_template_csv.robot     # Exemplo 3: Test Template lendo arquivo .csv com DataDriver
-│   └── login_template_xlsx.robot    # Exemplo 4: Test Template lendo arquivo .xlsx com DataDriver
+│   ├── login_template_suite.robot          # Exemplo 1: Test Template aplicado na suíte inteira
+│   ├── login_template_inline.robot         # Exemplo 2: [Template] inline misturado com teste normal
+│   ├── login_template_csv.robot            # Exemplo 3: Test Template lendo .csv com DataDriver
+│   ├── login_template_xlsx.robot           # Exemplo 4: Test Template lendo .xlsx com DataDriver
+│   ├── checkout_planilha_for.robot         # Exemplo 5 (2A): Planilha multi-abas com FOR + Python
+│   └── checkout_planilha_prerun.robot      # Exemplo 6 (2B): Planilha multi-abas com --prerunmodifier
 ├── requirements.txt
 └── README.md
 ```
@@ -53,6 +61,12 @@ robot -d results tests/login_template_suite.robot
 robot -d results tests/login_template_inline.robot
 robot -d results tests/login_template_csv.robot
 robot -d results tests/login_template_xlsx.robot
+
+# Exemplo 5 (Opção 2A): Planilha multi-abas com FOR + leitura/escrita em Python
+robot -d results tests/checkout_planilha_for.robot
+
+# Exemplo 6 (Opção 2B): Planilha multi-abas gerando 1 Test Case por massa via --prerunmodifier
+robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/massa_checkout_saucedemo.xlsx -d results tests/checkout_planilha_prerun.robot
 ```
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
