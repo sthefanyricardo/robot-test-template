@@ -16,6 +16,8 @@ Test Teardown    Finalizar Execucao Da Massa
 *** Variables ***
 ${PLANILHA_ORIGEM}       ${CURDIR}${/}..${/}resources${/}data${/}massa_checkout_saucedemo.xlsx
 ${PLANILHA_RESULTADO}    ${CURDIR}${/}..${/}results${/}massa_checkout_resultado_prerun.xlsx
+${INICIO_MASSA}          ${EMPTY}
+${ID_MASSA_ATUAL}        ${EMPTY}
 
 
 *** Test Cases ***
