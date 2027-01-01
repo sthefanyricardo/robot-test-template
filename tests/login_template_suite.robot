@@ -15,3 +15,10 @@ Login com usuário inexistente            nao_existe         secret_sauce    Use
 Login com usuário em branco              ${EMPTY}           secret_sauce    Username is required
 Login com senha em branco                standard_user      ${EMPTY}        Password is required
 Login com ambos os campos em branco      ${EMPTY}           ${EMPTY}        Username is required
+
+Deve realizar login com credenciais válidas
+    [Tags]    smoke    positivo
+    [Template]    NONE
+    Go To    ${BASE_URL}
+    Realizar Login    standard_user    secret_sauce
+    Validar Login Com Sucesso
