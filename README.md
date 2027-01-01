@@ -1,6 +1,6 @@
 # robot-template-saucedemo
 
-Projeto de automação de testes em **Robot Framework** com **Browser Library (Playwright)** demonstrando na prática as três principais abordagens de **Test Template (Data-Driven Testing)** contra o site [SauceDemo](https://www.saucedemo.com/).
+Projeto de automação de testes em **Robot Framework** com **Browser Library (Playwright)** contra o site [SauceDemo](https://www.saucedemo.com/), demonstrando na prática abordagens de **Test Template / DataDriver** (`test_template/`) e modelos customizados com **planilha multi-abas em Python puro** (`test_template_customized/`).
 
 ## Estrutura do Projeto
 
@@ -15,7 +15,8 @@ robot-template-saucedemo/
 │   ├── keywords/
 │   │   ├── test_template/
 │   │   │   └── kws_login.resource          # Keywords da tela de login + Keyword Template
-│   │   └── kws_checkout.resource           # Keywords modulares orientadas a dicionários (inputs/outputs)
+│   │   └── test_template_customized/
+│   │       └── kws_checkout.resource       # Keywords modulares orientadas a dicionários (inputs/outputs)
 │   ├── libs/
 │   │   ├── planilha_massas.py              # Biblioteca Python pura de leitura/escrita multi-abas
 │   │   └── gerador_massas.py               # Pre-run modifier (SuiteVisitor) para gerar testes por massa
@@ -28,8 +29,9 @@ robot-template-saucedemo/
 │   │   ├── login_template_inline.robot     # Exemplo 2: [Template] inline misturado com teste normal
 │   │   ├── login_template_csv.robot        # Exemplo 3: Test Template lendo .csv com DataDriver
 │   │   └── login_template_xlsx.robot       # Exemplo 4: Test Template lendo .xlsx com DataDriver
-│   ├── checkout_planilha_for.robot         # Exemplo 5 (2A): Planilha multi-abas com FOR + Python
-│   └── checkout_planilha_prerun.robot      # Exemplo 6 (2B): Planilha multi-abas com --prerunmodifier
+│   └── test_template_customized/
+│       ├── checkout_planilha_for.robot     # Exemplo 5 (2A): Planilha multi-abas com FOR + Python
+│       └── checkout_planilha_prerun.robot  # Exemplo 6 (2B): Planilha multi-abas com --prerunmodifier
 ├── requirements.txt
 └── README.md
 ```
@@ -65,10 +67,10 @@ robot -d results tests/test_template/login_template_csv.robot
 robot -d results tests/test_template/login_template_xlsx.robot
 
 # Exemplo 5 (Opção 2A): Planilha multi-abas com FOR + leitura/escrita em Python
-robot -d results tests/checkout_planilha_for.robot
+robot -d results tests/test_template_customized/checkout_planilha_for.robot
 
 # Exemplo 6 (Opção 2B): Planilha multi-abas gerando 1 Test Case por massa via --prerunmodifier
-robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/massa_checkout_saucedemo.xlsx -d results tests/checkout_planilha_prerun.robot
+robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/massa_checkout_saucedemo.xlsx -d results tests/test_template_customized/checkout_planilha_prerun.robot
 ```
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
