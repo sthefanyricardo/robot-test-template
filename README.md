@@ -10,8 +10,10 @@ robot-template-saucedemo/
 │   └── login_invalido.csv           # Massa de dados externa para o exemplo com DataDriver
 ├── resources/
 │   ├── base.resource                # Configuração do navegador e hooks (Setup/Teardown)
+│   ├── keywords/
+│   │   └── kws_login.resource       # Keywords da tela de login + Keyword Template
 │   └── pages/
-│       └── login_page.resource      # Locators e Keywords da tela de login + Keyword Template
+│       └── login_page.resource      # Locators da tela de login
 ├── tests/
 │   ├── login_template_suite.robot   # Exemplo 1: Test Template aplicado na suíte inteira
 │   ├── login_template_inline.robot  # Exemplo 2: [Template] inline misturado com teste normal
@@ -28,14 +30,10 @@ robot-template-saucedemo/
 ## Instalação
 
 ```powershell
-# 1. Criar e ativar o ambiente virtual
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-# 2. Instalar dependências Python
+# 1. Instalar dependências Python
 pip install -r requirements.txt
 
-# 3. Inicializar os binários do Playwright da Browser Library
+# 2. Inicializar os binários do Playwright da Browser Library
 rfbrowser init chromium
 ```
 
