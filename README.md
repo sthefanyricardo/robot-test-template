@@ -13,8 +13,9 @@ robot-template-saucedemo/
 │   │   ├── login_invalido.xlsx             # Massa externa em Excel (DataDriver)
 │   │   └── massa_checkout_saucedemo.xlsx   # Planilha multi-abas (Resumo, Ambiente, URLs, Parametros)
 │   ├── keywords/
-│   │   ├── kws_login.resource              # Keywords da tela de login + Keyword Template
-│   │   └── kws_checkout.resource           # Keywords orientadas a dicionários (inputs/outputs)
+│   │   ├── test_template/
+│   │   │   └── kws_login.resource          # Keywords da tela de login + Keyword Template
+│   │   └── kws_checkout.resource           # Keywords modulares orientadas a dicionários (inputs/outputs)
 │   ├── libs/
 │   │   ├── planilha_massas.py              # Biblioteca Python pura de leitura/escrita multi-abas
 │   │   └── gerador_massas.py               # Pre-run modifier (SuiteVisitor) para gerar testes por massa
@@ -22,10 +23,11 @@ robot-template-saucedemo/
 │       ├── login_page.resource             # Locators da tela de login
 │       └── checkout_page.resource          # Locators de inventário, carrinho e checkout
 ├── tests/
-│   ├── login_template_suite.robot          # Exemplo 1: Test Template aplicado na suíte inteira
-│   ├── login_template_inline.robot         # Exemplo 2: [Template] inline misturado com teste normal
-│   ├── login_template_csv.robot            # Exemplo 3: Test Template lendo .csv com DataDriver
-│   ├── login_template_xlsx.robot           # Exemplo 4: Test Template lendo .xlsx com DataDriver
+│   ├── test_template/
+│   │   ├── login_template_suite.robot      # Exemplo 1: Test Template aplicado na suíte inteira
+│   │   ├── login_template_inline.robot     # Exemplo 2: [Template] inline misturado com teste normal
+│   │   ├── login_template_csv.robot        # Exemplo 3: Test Template lendo .csv com DataDriver
+│   │   └── login_template_xlsx.robot       # Exemplo 4: Test Template lendo .xlsx com DataDriver
 │   ├── checkout_planilha_for.robot         # Exemplo 5 (2A): Planilha multi-abas com FOR + Python
 │   └── checkout_planilha_prerun.robot      # Exemplo 6 (2B): Planilha multi-abas com --prerunmodifier
 ├── requirements.txt
@@ -57,10 +59,10 @@ robot -d results tests
 robot -d results -v HEADLESS:False tests
 
 # Executar apenas um exemplo específico
-robot -d results tests/login_template_suite.robot
-robot -d results tests/login_template_inline.robot
-robot -d results tests/login_template_csv.robot
-robot -d results tests/login_template_xlsx.robot
+robot -d results tests/test_template/login_template_suite.robot
+robot -d results tests/test_template/login_template_inline.robot
+robot -d results tests/test_template/login_template_csv.robot
+robot -d results tests/test_template/login_template_xlsx.robot
 
 # Exemplo 5 (Opção 2A): Planilha multi-abas com FOR + leitura/escrita em Python
 robot -d results tests/checkout_planilha_for.robot
