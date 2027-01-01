@@ -2,7 +2,7 @@
 Documentation    Exemplo 5 (Opção 2A): Leitura e escrita em planilha multi-abas SEM Test Template e SEM DataDriver.
 ...              Usa biblioteca Python pura + laço FOR + TRY/EXCEPT/FINALLY para gravar outputs variáveis
 ...              na aba Parametros e auditoria (resultado, data, tempo) na aba Resumo.
-Resource         ../resources/keywords/kws_checkout.resource
+Resource         ../resources/keywords/test_template_customized/kws_checkout.resource
 
 Suite Setup      Inicializar Planilha E Configuracoes    ${PLANILHA_ORIGEM}    ${PLANILHA_RESULTADO}
 Suite Teardown   Fechar Navegador
