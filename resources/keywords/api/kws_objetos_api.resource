@@ -5,7 +5,8 @@ Resource         ../../base_api.resource
 
 
 *** Variables ***
-${PAYLOAD_BASE_JSON}   ${CURDIR}${/}..${/}..${/}data${/}api${/}objeto_base.json
+${PAYLOAD_BASE_JSON}    ${CURDIR}${/}..${/}..${/}data${/}api${/}objeto_base.json
+${CENARIOS_CRUD_JSON}   ${CURDIR}${/}..${/}..${/}data${/}api${/}crud_objetos.json
 
 
 *** Keywords ***
@@ -73,4 +74,14 @@ Executar Ciclo CRUD Completo De Objeto
     Consultar E Validar Objeto Existente    ${object_id}
     Atualizar E Validar Objeto Existente    ${object_id}    ${payload}    ${overrides}    ${remove_fields}
     Remover Objeto Criado Na API    ${object_id}
+    RETURN    ${body_post}
+
+Executar Ciclo CRUD Completo Por Cenario
+    [Documentation]    Carrega um cenário nomeado de crud_objetos.json e executa o ciclo CRUD completo.
+    [Arguments]    ${nome_cenario}
+    ${cenario}=    Carregar Objeto Json    ${CENARIOS_CRUD_JSON}    ${nome_cenario}
+    ${body_post}=    Executar Ciclo CRUD Completo De Objeto
+    ...    ${cenario}[overrides]
+    ...    ${cenario}[object_id]
+    ...    ${cenario}[remove_fields]
     RETURN    ${body_post}
