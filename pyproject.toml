@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests/unit"]
+
+[tool.pyrefly]
+search-path = [".", "resources/libs"]
