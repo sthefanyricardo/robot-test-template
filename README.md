@@ -45,8 +45,10 @@ Focado em **testes automatizados de API REST** (`POST /posts`, `GET /posts/{id}`
 ```text
 robot-test-template/
 ├── resources/
-│   ├── base_api.resource                               # Configuração da sessão HTTP e helpers de API
-│   ├── base_web.resource                               # Configuração do navegador e hooks Web (Setup/Teardown)
+│   ├── common/
+│   │   ├── libraries.resource                          # Bibliotecas padrão e customizadas centralizadas
+│   │   ├── base_api.resource                           # Configuração da sessão HTTP e helpers de API
+│   │   └── base_web.resource                           # Configuração do navegador e hooks Web (Setup/Teardown)
 │   ├── data/
 │   │   ├── arq_csv/
 │   │   │   └── login_invalido.csv                      # Massa externa em CSV (DataDriver)
