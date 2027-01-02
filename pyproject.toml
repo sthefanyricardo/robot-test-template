@@ -14,16 +14,4 @@ configure = [
 [tool.robocop.format]
 line_ending = "unix"
 line_length = 160
-spacecount = 4
-select = [
-  "NormalizeSeparators",
-  "NormalizeNewLines",
-  "NormalizeSectionHeaderName",
-  "NormalizeSettingName",
-  "OrderSettings",
-  "OrderSettingsSection",
-  "DiscardEmptySections",
-  "MergeAndOrderSections",
-  "RemoveEmptySettings",
-  "NormalizeAssignments",
-]
+space_count = 4
