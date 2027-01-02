@@ -6,7 +6,13 @@ testpaths = ["unit_tests"]
 search-path = [".", "libs"]
 
 [tool.robocop.lint]
-ignore = ["DOC02"]
+ignore = [
+  "DOC02",   # Linhas de tabela em Test Template não suportam bloco [Documentation]
+  "DEPR05",  # Mantém Set Variable / Set Suite Variable / Set Test Variable no estilo clássico do Robot
+  "DEPR06",  # Mantém Create Dictionary no estilo clássico do Robot
+  "VAR05",   # Permite Set Suite Variable na inicialização da planilha multi-abas
+  "VAR06",   # Permite Set Test Variable nos hooks de execução de massa
+]
 configure = [
   "line-too-long.line_length=160",
 ]
