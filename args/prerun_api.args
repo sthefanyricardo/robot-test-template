@@ -1,0 +1,2 @@
+--prerunmodifier libs/gerador_cenarios_api.py:resources/data/arq_json/cenarios_objetos_custom.json
+--outputdir results/prerun_api

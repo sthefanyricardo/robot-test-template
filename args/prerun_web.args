@@ -1,0 +1,2 @@
+--prerunmodifier libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx
+--outputdir results/prerun_web
