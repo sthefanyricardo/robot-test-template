@@ -25,6 +25,7 @@ from collections.abc import Callable
 import os
 from pathlib import Path
 import shutil
+from typing import Any
 
 from filelock import FileLock
 import openpyxl
@@ -290,22 +291,22 @@ def carregar_aba_chave_valor(caminho_planilha: str, nome_aba: str) -> dict:
             wb.close()
 
 
-def listar_massas_para_executar(caminho_planilha: str, nome_aba: str = "Resumo") -> list:
+def listar_massas_para_executar(caminho_planilha: str, nome_aba: str = "Resumo") -> list[dict[str, Any]]:
     """Retorna todas as linhas da aba Resumo marcadas com executar=SIM como lista de dicionários."""
     with _lock_planilha(caminho_planilha):
         wb = openpyxl.load_workbook(caminho_planilha, data_only=True)
         try:
             ws = wb[nome_aba]
             cabecalhos = [str(cell.value).strip() for cell in ws[1] if cell.value is not None]
-            massas = []
+            massas: list[dict[str, Any]] = []
             for idx_linha in range(2, ws.max_row + 1):
-                linha = {
+                linha: dict[str, Any] = {
                     cabecalhos[col - 1]: ("" if ws.cell(idx_linha, col).value is None else str(ws.cell(idx_linha, col).value).strip())
                     for col in range(1, len(cabecalhos) + 1)
                 }
-                if linha.get("executar", "").upper() == "SIM" and linha.get("id_massa"):
+                if str(linha.get("executar", "")).upper() == "SIM" and linha.get("id_massa"):
                     linha["_linha_resumo"] = idx_linha
-                    tags_raw = linha.get("tags", "")
+                    tags_raw = str(linha.get("tags", ""))
                     linha["tags_lista"] = [t.strip() for t in tags_raw.split(",") if t.strip()]
                     massas.append(linha)
             return massas
@@ -313,7 +314,7 @@ def listar_massas_para_executar(caminho_planilha: str, nome_aba: str = "Resumo")
             wb.close()
 
 
-def ler_inputs_da_massa(caminho_planilha: str, id_massa: str, nome_aba: str = "Parametros") -> dict:
+def ler_inputs_da_massa(caminho_planilha: str, id_massa: str, nome_aba: str = "Parametros") -> dict[str, Any]:
     """Lê todos os inputs de uma massa específica (pelo id_massa) na aba Parametros em um dicionário."""
     with _lock_planilha(caminho_planilha):
         wb = openpyxl.load_workbook(caminho_planilha, data_only=True)
@@ -322,8 +323,8 @@ def ler_inputs_da_massa(caminho_planilha: str, id_massa: str, nome_aba: str = "P
             cabecalhos = [str(cell.value).strip() for cell in ws[1] if cell.value is not None]
             for idx_linha in range(2, ws.max_row + 1):
                 valor_id = ws.cell(idx_linha, 1).value
-                if valor_id is not None and str(valor_id).strip() == str(id_massa).strip():
-                    dados = {
+                if valor_id is not None and str(valor_id).strip() == id_massa.strip():
+                    dados: dict[str, Any] = {
                         cabecalhos[col - 1]: ("" if ws.cell(idx_linha, col).value is None else str(ws.cell(idx_linha, col).value).strip())
                         for col in range(1, len(cabecalhos) + 1)
                     }
@@ -334,7 +335,12 @@ def ler_inputs_da_massa(caminho_planilha: str, id_massa: str, nome_aba: str = "P
             wb.close()
 
 
-def gravar_outputs_da_massa(caminho_planilha: str, id_massa: str, outputs: dict, nome_aba: str = "Parametros") -> None:
+def gravar_outputs_da_massa(
+    caminho_planilha: str,
+    id_massa: str,
+    outputs: dict[str, Any],
+    nome_aba: str = "Parametros",
+) -> None:
     """Grava uma quantidade variável de outputs (2, 5, 16...) na linha da massa de forma thread/process-safe.
 
     Cada chave do dicionário outputs vira uma coluna estilizada (verde) na aba alvo.
@@ -353,7 +359,7 @@ def gravar_outputs_da_massa(caminho_planilha: str, id_massa: str, outputs: dict,
 
             linha_alvo = None
             for idx_linha in range(2, ws.max_row + 1):
-                if str(ws.cell(idx_linha, 1).value or "").strip() == str(id_massa).strip():
+                if str(ws.cell(idx_linha, 1).value or "").strip() == id_massa.strip():
                     linha_alvo = idx_linha
                     break
 
