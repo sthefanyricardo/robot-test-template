@@ -1,8 +1,18 @@
 # robot-test-template
 
-Projeto prático de automação de testes web E2E em **Robot Framework** com **Browser Library (Playwright)** contra o e-commerce demo [SauceDemo](https://www.saucedemo.com/).
+Projeto prático e guia de referência em **Robot Framework** para **testes orientados a dados (Data-Driven Testing — DDT)** cobrindo três frentes complementares:
 
-O objetivo do repositório é servir como guia comparativo e referência de arquitetura para **testes orientados a dados (Data-Driven Testing — DDT)**, evoluindo desde os recursos nativos de **Test Template** e **DataDriver** (`test_template/`) até modelos corporativos customizados com **planilha multi-abas, dicionários e leitura/escrita em Python puro** (`test_template_customized/`).
+- **Testes Web E2E** com **Browser Library (Playwright)** contra o e-commerce demo [SauceDemo](https://www.saucedemo.com/) (autenticação, carrinho e checkout);
+- **Testes de API REST & Contrato** com **RequestsLibrary + JSON Schema** contra a API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com/) (operações CRUD, cenários negativos `404` e manipulação de JSON tipado sem `Format String`/`Replace String`);
+- **Testes Unitários offline** com **`pytest`** validando os helpers Python de manipulação de planilhas, JSON e modificadores de execução.
+
+O objetivo do repositório é comparar lado a lado a evolução desde os recursos nativos de **Test Template** e **DataDriver** (`test_template/`) até arquiteturas customizadas em **Python puro** com dicionários, leitura/escrita de planilhas multi-abas e geração dinâmica via **`--prerunmodifier`** (`test_template_customized/`).
+
+| Camada | Alvo | Stack Principal | Abordagens Demonstradas |
+| :--- | :--- | :--- | :--- |
+| **Web E2E** (`tests/web/`) | [SauceDemo](https://www.saucedemo.com/) | `Browser` (Playwright), `DataDriver`, `openpyxl` | `Test Template` (suíte + `[Template] NONE`, inline), CSV, XLSX, Planilha multi-abas (`FOR` e `--prerunmodifier`) |
+| **API REST** (`tests/api/`) | [JSONPlaceholder](https://jsonplaceholder.typicode.com/) | `RequestsLibrary`, `DataDriver`, `jsonschema` | `Test Template` (suíte + `[Template] NONE`, inline), JSON nativo, Payload Base + Overrides, `404` + JSON Schema, `FOR` e `--prerunmodifier` |
+| **Unitários** (`tests/unit/`) | `resources/libs/*.py` | `pytest`, `openpyxl`, `jsonschema` | Validação offline de helpers de JSON, planilhas multi-abas e `SuiteVisitor` |
 
 ## Abordagens e Tipos de Testes Realizados
 
@@ -47,9 +57,11 @@ Suíte offline em **`pytest`** validando os 4 módulos de `resources/libs/` sem 
 
 ### Boas Práticas Aplicadas
 
-- **Arquitetura em camadas (DRY + SRP):** locators isolados em `resources/pages/`, keywords reutilizáveis e coesas em `resources/keywords/` e lógica de planilha em `resources/libs/`.
-- **Isolamento de sessão por teste:** navegador aberto 1 vez por suíte (`Suite Setup`/`Teardown`) e contexto isolado por teste (`New Context` + `New Page` / `Close Context` no `Test Setup`/`Teardown`).
+- **Arquitetura em camadas (DRY + SRP):** infraestrutura comum desacoplada por camada em `resources/common/` (`libraries.resource`, `paths.resource`, `base_web.resource`, `base_api.resource`), locators isolados em `resources/pages/`, keywords reutilizáveis em `resources/keywords/` e helpers Python em `resources/libs/`.
+- **Imports padronizados e sem caminhos relativos frágeis:** todos os arquivos `.robot` e `.resource` utilizam `${EXECDIR}/resources/...` e variáveis semânticas centralizadas em `paths.resource` (zero `../`).
+- **Isolamento de sessão por teste (Web):** navegador aberto 1 vez por suíte (`Suite Setup`/`Teardown`) e contexto isolado por teste (`New Context` + `New Page` / `Close Context` no `Test Setup`/`Teardown`).
 - **Prevenção de falsos positivos e evidências:** fechamento e verificação `detached` do alerta de erro entre iterações e captura de screenshots (`Take Screenshot`) embutidos automaticamente no `log.html`.
+- **Qualidade de contrato (API) e confiabilidade das libs:** validação de tipos estritos + JSON Schema (Draft 2020-12) nas respostas HTTP e cobertura unitária offline em `pytest` para todas as bibliotecas Python.
 
 ## Estrutura do Projeto
 
@@ -119,6 +131,7 @@ robot-test-template/
 │       └── test_template_customized/
 │           ├── checkout_planilha_for.robot             # Exemplo 5 (2A): Planilha multi-abas com FOR + Python
 │           └── checkout_planilha_prerun.robot          # Exemplo 6 (2B): Planilha multi-abas com --prerunmodifier
+├── pyproject.toml                                      # Configuração de pytest e Pyrefly (pythonpath/search-path)
 ├── requirements.txt
 └── README.md
 ```
@@ -141,8 +154,11 @@ rfbrowser init chromium
 ## Execução dos Testes
 
 ```powershell
-# Executar todas as suítes (headless por padrão)
+# Executar todas as suítes Robot (headless por padrão)
 robot -d results tests
+
+# Executar todas as suítes Robot ignorando os moldes das suítes --prerunmodifier
+robot -d results -e prerun_molde tests
 
 # Executar vendo o navegador aberto
 robot -d results -v HEADLESS:False tests
@@ -168,7 +184,7 @@ robot -d results tests/api/test_template_customized/objetos_api_custom_json.robo
 robot --prerunmodifier resources/libs/gerador_cenarios_api.py:resources/data/arq_json/cenarios_objetos_custom.json -d results tests/api/test_template_customized/objetos_api_prerun_json.robot
 
 # Testes unitários (pytest) dos helpers Python (offline, sem browser/rede)
-python -m pytest tests/unit -v
+python -m pytest -v
 ```
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
