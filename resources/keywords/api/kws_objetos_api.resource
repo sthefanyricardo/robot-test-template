@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation    Keywords modulares de teste de API REST (JSONPlaceholder) usando JSON tipado
 ...              (Payload Base + Overrides + Remoção de Campos) sem Format String / Replace String.
-Resource         ../../base_api.resource
+Resource         ../../common/base_api.resource
 
 
 *** Variables ***

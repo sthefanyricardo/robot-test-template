@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation    Keywords modulares do fluxo de Checkout orientadas a dicionários multi-abas (SRP + DRY).
-Resource    ../../../base_web.resource
+Resource    ../../../common/base_web.resource
 Resource    ../test_template/kws_login.resource
 Resource    ../../../pages/checkout_page.resource
 

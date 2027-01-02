@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation    Keywords da tela de login do SauceDemo.
-Resource    ../../../base_web.resource
+Resource    ../../../common/base_web.resource
 Resource    ../../../pages/login_page.resource
 
 
