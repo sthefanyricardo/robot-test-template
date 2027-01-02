@@ -25,7 +25,7 @@ Focado em **testes funcionais E2E de jornada completa de compra** (login, ordena
 
 ### 3. Testes de API REST Data-Driven com JSON Tipado (`tests/api/`)
 
-Focado em **testes automatizados de API REST** (`POST /objects`, `GET /objects/{id}` e limpeza com `DELETE /objects/{id}`) contra a API pública [restful-api.dev](https://api.restful-api.dev/objects), substituindo manipulação textual (`Format String` / `Replace String`) pelo padrão **Payload Base + Overrides Tipados + Remoção de Campos**:
+Focado em **testes automatizados de API REST** (`POST /posts`, `GET /posts/{id}`, `PUT /posts/{id}` e `DELETE /posts/{id}`) contra a API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com/), substituindo manipulação textual (`Format String` / `Replace String`) pelo padrão **Payload Base + Overrides Tipados + Remoção de Campos**:
 
 - Preserva **múltiplos tipos nativos JSON** (`str`, `int`, `float`, `bool`, `list`, objeto aninhado `dict` e `null`), permite alterar campos aninhados via *dot-notation* (`data.specs.ramGb`) e remover chaves dinamicamente (`remove_fields`) sem duplicar templates nem keywords.
 - **`objetos_api_suite.robot`:** `Test Template` aplicado na suíte inteira + cenário convencional com **`[Template]    NONE`** executando ciclo completo `POST → GET → DELETE`.
