@@ -9,6 +9,8 @@ Resource    ${EXECDIR}/resources/pages/checkout_page.resource
 ${PLANILHA_TRABALHO}    ${EMPTY}
 &{AMBIENTE}             &{EMPTY}
 &{URLS}                 &{EMPTY}
+${INICIO_MASSA}         ${EMPTY}
+${ID_MASSA_ATUAL}       ${EMPTY}
 
 
 *** Keywords ***
@@ -135,3 +137,64 @@ Executar Fluxo De Massa Checkout
         ${outputs}=    Validar Erro De Checkout E Coletar Outputs    ${inputs}    ${qtd_itens}
     END
     RETURN    ${outputs}
+
+# --- Orquestração multi-massas e auditoria na planilha (FOR e --prerunmodifier) ---
+Executar E Gravar Outputs Da Massa
+    [Documentation]    Lê os inputs da massa, executa o fluxo de checkout e grava os outputs dinâmicos na planilha.
+    [Arguments]    ${id_massa}
+    ${inputs}=     Ler Inputs Da Massa               ${PLANILHA_TRABALHO}    ${id_massa}
+    ${outputs}=    Executar Fluxo De Massa Checkout  ${inputs}
+    Gravar Outputs Da Massa                          ${PLANILHA_TRABALHO}    ${id_massa}    ${outputs}
+
+Processar Uma Massa Com Auditoria
+    [Documentation]    Executa uma massa com sessão isolada e registra resultado, data e tempo na aba Resumo (usado no FOR).
+    [Arguments]    ${id_massa}
+    ${inicio}=    Get Current Date
+    ${status}=    Set Variable    PASS
+    ${erro}=      Set Variable    ${EMPTY}
+
+    Iniciar Sessao Da Planilha
+    TRY
+        Executar E Gravar Outputs Da Massa    ${id_massa}
+    EXCEPT    AS    ${msg_erro}
+        ${status}=    Set Variable    FAIL
+        ${erro}=      Set Variable    ${msg_erro}
+        Run Keyword And Continue On Failure    Fail    Massa ${id_massa} falhou: ${msg_erro}
+    FINALLY
+        ${fim}=       Get Current Date
+        ${tempo}=     Subtract Date From Date    ${fim}    ${inicio}    result_format=number
+        Gravar Resumo Execucao    ${PLANILHA_TRABALHO}    ${id_massa}    ${status}    ${inicio}    ${tempo}    ${erro}
+        Encerrar Sessao
+    END
+
+Executar Todas As Massas Habilitadas Da Planilha
+    [Documentation]    Percorre todas as linhas com executar=SIM na aba Resumo e processa cada massa com auditoria.
+    @{massas}=    Listar Massas Para Executar    ${PLANILHA_TRABALHO}
+    FOR    ${massa}    IN    @{massas}
+        Processar Uma Massa Com Auditoria    ${massa}[id_massa]
+    END
+
+Iniciar Execucao Da Massa
+    [Documentation]    Test Setup para suíte --prerunmodifier: inicia cronômetro e abre contexto isolado.
+    ${inicio}=    Get Current Date
+    Set Test Variable    ${INICIO_MASSA}    ${inicio}
+    Iniciar Sessao Da Planilha
+
+Executar Cenario De Massa
+    [Documentation]    Keyword chamada por cada Test Case gerado pelo --prerunmodifier.
+    [Arguments]    ${id_massa}
+    Set Test Variable    ${ID_MASSA_ATUAL}    ${id_massa}
+    Executar E Gravar Outputs Da Massa    ${id_massa}
+
+Finalizar Execucao Da Massa
+    [Documentation]    Test Teardown para suíte --prerunmodifier: grava resultado, data e tempo na aba Resumo e fecha contexto.
+    ${fim}=       Get Current Date
+    ${tempo}=     Subtract Date From Date    ${fim}    ${INICIO_MASSA}    result_format=number
+    Gravar Resumo Execucao
+    ...    ${PLANILHA_TRABALHO}
+    ...    ${ID_MASSA_ATUAL}
+    ...    ${TEST STATUS}
+    ...    ${INICIO_MASSA}
+    ...    ${tempo}
+    ...    ${TEST MESSAGE}
+    Encerrar Sessao

@@ -4,6 +4,17 @@ Resource         ${EXECDIR}/resources/common/base_api.resource
 
 
 *** Keywords ***
+Enviar Criacao De Objeto
+    [Documentation]    Envia o dicionário Python como JSON tipado via POST /posts e valida o status HTTP.
+    [Arguments]    ${payload}    ${expected_status}=201
+    ${status_esperado}=    Convert To String    ${expected_status}
+    ${response}=    POST On Session
+    ...    ${API_SESSION_ALIAS}
+    ...    /posts
+    ...    json=${payload}
+    ...    expected_status=${status_esperado}
+    RETURN    ${response}
+
 Consultar Objeto Na API
     [Documentation]    Consulta um registro existente pelo ID via GET /posts/{id} e valida o status HTTP.
     [Arguments]    ${object_id}    ${expected_status}=200

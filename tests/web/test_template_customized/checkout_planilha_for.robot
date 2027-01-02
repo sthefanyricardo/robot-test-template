@@ -11,31 +11,4 @@ Suite Teardown   Fechar Navegador
 *** Test Cases ***
 Executar Todas As Massas Habilitadas Na Planilha Via FOR
     [Tags]    planilha    for    checkout
-    @{massas}=    Listar Massas Para Executar    ${PLANILHA_TRABALHO}
-    FOR    ${massa}    IN    @{massas}
-        Processar Uma Massa Com Auditoria    ${massa}[id_massa]
-    END
-
-
-*** Keywords ***
-Processar Uma Massa Com Auditoria
-    [Arguments]    ${id_massa}
-    ${inicio}=    Get Current Date
-    ${status}=    Set Variable    PASS
-    ${erro}=      Set Variable    ${EMPTY}
-
-    Iniciar Sessao Da Planilha
-    TRY
-        ${inputs}=     Ler Inputs Da Massa               ${PLANILHA_TRABALHO}    ${id_massa}
-        ${outputs}=    Executar Fluxo De Massa Checkout  ${inputs}
-        Gravar Outputs Da Massa                          ${PLANILHA_TRABALHO}    ${id_massa}    ${outputs}
-    EXCEPT    AS    ${msg_erro}
-        ${status}=    Set Variable    FAIL
-        ${erro}=      Set Variable    ${msg_erro}
-        Run Keyword And Continue On Failure    Fail    Massa ${id_massa} falhou: ${msg_erro}
-    FINALLY
-        ${fim}=       Get Current Date
-        ${tempo}=     Subtract Date From Date    ${fim}    ${inicio}    result_format=number
-        Gravar Resumo Execucao    ${PLANILHA_TRABALHO}    ${id_massa}    ${status}    ${inicio}    ${tempo}    ${erro}
-        Encerrar Sessao
-    END
+    Executar Todas As Massas Habilitadas Da Planilha
