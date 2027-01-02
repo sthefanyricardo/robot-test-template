@@ -63,11 +63,19 @@ Suíte offline em **`pytest`** validando os 4 módulos de `libs/` sem depender d
 - **Prevenção de falsos positivos e evidências:** fechamento e verificação `detached` do alerta de erro entre iterações e captura de screenshots (`Take Screenshot`) embutidos automaticamente no `log.html`.
 - **Qualidade de contrato (API) e confiabilidade das libs:** validação de tipos estritos + JSON Schema (Draft 2020-12) nas respostas HTTP e cobertura unitária offline em `pytest` para todas as bibliotecas Python.
 - **Padronização automática de estilo:** `.editorconfig`, `.gitattributes` (padronizando `LF`) e `robotframework-robocop` (linter `robocop check` + formatador `robocop format` configurados no `pyproject.toml`).
+- **Performance e Esteira CI/CD:** Argument Files (`args/*.args`), execução paralela com **`pabot`** (incluindo escrita concorrente segura em `.xlsx` com **`FileLock`**) e workflow do **GitHub Actions** (`.github/workflows/ci.yml`) com publicação de relatórios, screenshots e planilhas como artefatos.
 
 ## Estrutura do Projeto
 
 ```text
 robot-test-template/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                                      # Esteira GitHub Actions (Robocop, Pytest, API e Web com Pabot)
+├── args/
+│   ├── all.args                                        # Perfil para rodar todas as suítes (excluindo prerun_molde)
+│   ├── prerun_web.args                                 # Perfil --prerunmodifier da suíte Web de planilha multi-abas
+│   └── prerun_api.args                                 # Perfil --prerunmodifier da suíte API em JSON livre
 ├── libs/
 │   ├── json_payload_helper.py                          # Helper Python: overrides tipados, remoção e validação de tipos/Schema
 │   ├── gerador_cenarios_api.py                         # Pre-run modifier (SuiteVisitor) para cenários de API em .json
@@ -186,6 +194,16 @@ robot -d results tests/api/test_template/objetos_api_contrato_negativo.robot
 robot -d results tests/api/test_template_customized/objetos_api_custom_json.robot
 robot --prerunmodifier libs/gerador_cenarios_api.py:resources/data/arq_json/cenarios_objetos_custom.json -d results tests/api/test_template_customized/objetos_api_prerun_json.robot
 
+# Atalhos com Argument Files (-A) — evita digitar comandos longos (compatível com robot e pabot)
+robot -A args/all.args tests
+robot -A args/prerun_web.args tests/web/test_template_customized/checkout_planilha_prerun.robot
+robot -A args/prerun_api.args tests/api/test_template_customized/objetos_api_prerun_json.robot
+
+# Execução paralela com Pabot (múltiplos processos + FileLock no .xlsx)
+python -m pabot.pabot --processes 4 -A args/all.args tests
+python -m pabot.pabot --testlevelsplit --processes 3 -A args/prerun_web.args tests/web/test_template_customized/checkout_planilha_prerun.robot
+python -m pabot.pabot --testlevelsplit --processes 3 -A args/prerun_api.args tests/api/test_template_customized/objetos_api_prerun_json.robot
+
 # Testes unitários (pytest) dos helpers Python (offline, sem browser/rede)
 python -m pytest -v
 
@@ -193,5 +211,13 @@ python -m pytest -v
 python -m robocop check resources tests
 python -m robocop format resources tests
 ```
+
+## Esteira CI (GitHub Actions)
+
+O workflow [.github/workflows/ci.yml](.github/workflows/ci.yml) é disparado **manualmente** (`workflow_dispatch`, na aba **Actions** do GitHub) e por **agendamento** (`schedule`, de segunda a sexta às 06:00 BRT):
+
+1. **`quality-and-unit`:** valida estilo com `robocop check` e executa os testes unitários `pytest` (Python 3.12).
+2. **`api-tests`:** roda as suítes de API em paralelo com `pabot` e publica o artefato `api-results`.
+3. **`web-tests`:** inicializa o Chromium, roda as suítes Web E2E em paralelo com `pabot` (com escrita segura via `FileLock` no `.xlsx`) e publica o artefato `web-results` contendo `report.html`, `log.html`, screenshots e as planilhas de resultado preenchidas.
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
