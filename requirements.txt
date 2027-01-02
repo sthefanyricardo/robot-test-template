@@ -4,3 +4,4 @@ robotframework-datadriver[XLS]>=1.11
 robotframework-requests>=0.9.7
 jsonschema>=4.23
 pytest>=8.0
+types-openpyxl>=3.1
