@@ -1,0 +1,41 @@
+[
+  {
+    "id": "API01",
+    "nome": "Smartphone flagship com múltiplos tipos (str, int, float, bool, list, dict)",
+    "overrides": {
+      "name": "Smartphone Ultra 5G",
+      "data.year": 2027,
+      "data.price": 5299.99,
+      "data.inStock": true,
+      "data.tags": ["mobile", "5g", "flagship"],
+      "data.specs.ramGb": 12,
+      "data.specs.storageGb": 256,
+      "data.discount": 5.0
+    },
+    "remove_fields": [],
+    "expected_status": 200
+  },
+  {
+    "id": "API02",
+    "nome": "Acessorio sem estoque com campo null e remocao de objeto specs",
+    "overrides": {
+      "name": "Cabo USB-C 2m",
+      "data.price": 49.9,
+      "data.inStock": false,
+      "data.tags": ["acessorio"],
+      "data.discount": null
+    },
+    "remove_fields": ["data.specs"],
+    "expected_status": 200
+  },
+  {
+    "id": "API03",
+    "nome": "Objeto minimo enviando bloco data como null",
+    "overrides": {
+      "name": "Produto Somente Nome",
+      "data": null
+    },
+    "remove_fields": [],
+    "expected_status": 200
+  }
+]
