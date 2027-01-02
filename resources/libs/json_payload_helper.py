@@ -13,6 +13,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator
+
 
 def _normalizar_estrutura(valor: Any, padrao: Any) -> Any:
     """Aceita tanto objetos Python nativos quanto strings serializadas vindas do Robot."""
@@ -149,3 +151,21 @@ def validar_campos_e_tipos_json(resposta_json: dict, campos_esperados: Any, camp
 
     if erros:
         raise AssertionError("Falhas na validação de contrato/tipos JSON:\n- " + "\n- ".join(erros))
+
+
+def validar_contrato_json_schema(resposta_json: Any, caminho_schema: str) -> None:
+    """Valida a resposta completa da API contra um arquivo JSON Schema (Draft 2020-12)."""
+    with Path(caminho_schema).open(encoding="utf-8") as arquivo:
+        schema = json.load(arquivo)
+
+    validator = Draft202012Validator(schema)
+    erros = sorted(validator.iter_errors(resposta_json), key=lambda err: list(err.absolute_path))
+    if erros:
+        detalhes = [
+            f"{'.'.join(str(p) for p in err.absolute_path) or '<raiz>'}: {err.message}"
+            for err in erros
+        ]
+        raise AssertionError(
+            f"Resposta violou o JSON Schema '{Path(caminho_schema).name}':\n- "
+            + "\n- ".join(detalhes)
+        )
