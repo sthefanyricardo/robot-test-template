@@ -12,7 +12,7 @@ O objetivo do repositório é comparar lado a lado a evolução desde os recurso
 | :--- | :--- | :--- | :--- |
 | **Web E2E** (`tests/web/`) | [SauceDemo](https://www.saucedemo.com/) | `Browser` (Playwright), `DataDriver`, `openpyxl` | `Test Template` (suíte + `[Template] NONE`, inline), CSV, XLSX, Planilha multi-abas (`FOR` e `--prerunmodifier`) |
 | **API REST** (`tests/api/`) | [JSONPlaceholder](https://jsonplaceholder.typicode.com/) | `RequestsLibrary`, `DataDriver`, `jsonschema` | `Test Template` (suíte + `[Template] NONE`, inline), JSON nativo, Payload Base + Overrides, `404` + JSON Schema, `FOR` e `--prerunmodifier` |
-| **Unitários** (`tests/unit/`) | `resources/libs/*.py` | `pytest`, `openpyxl`, `jsonschema` | Validação offline de helpers de JSON, planilhas multi-abas e `SuiteVisitor` |
+| **Unitários** (`unit_tests/`) | `libs/*.py` | `pytest`, `openpyxl`, `jsonschema` | Validação offline de helpers de JSON, planilhas multi-abas e `SuiteVisitor` |
 
 ## Abordagens e Tipos de Testes Realizados
 
@@ -47,9 +47,9 @@ Focado em **testes automatizados de API REST** (`POST /posts`, `GET /posts/{id}`
   - **`objetos_api_custom_json.robot`:** mesma keyword reutilizada via `FOR` + `Run Keyword And Continue On Failure` lendo `.json` livre (respeitando filtro `executar: true/false`).
   - **`objetos_api_prerun_json.robot`:** geração dinâmica de **1 Test Case independente por cenário ativo do `.json`** via **`--prerunmodifier` (`SuiteVisitor`)** em Python (`gerador_cenarios_api.py`).
 
-### 4. Testes Unitários das Libs Python (`tests/unit/`)
+### 4. Testes Unitários das Libs Python (`unit_tests/`)
 
-Suíte offline em **`pytest`** validando os 4 módulos de `resources/libs/` sem depender de navegador ou rede:
+Suíte offline em **`pytest`** validando os 4 módulos de `libs/` sem depender de navegador ou rede:
 
 - **`test_json_payload_helper.py`:** overrides aninhados, preservação estrita de tipos (`bool` vs `int` vs `str`), remoção de chaves, JSON Schema e filtros de cenários.
 - **`test_planilha_massas.py`:** cópia de planilha, abas chave/valor, filtro `executar=SIM/NAO`, gravação dinâmica de outputs variáveis e auditoria na aba `Resumo`.
@@ -57,7 +57,7 @@ Suíte offline em **`pytest`** validando os 4 módulos de `resources/libs/` sem 
 
 ### Boas Práticas Aplicadas
 
-- **Arquitetura em camadas (DRY + SRP):** infraestrutura comum desacoplada por camada em `resources/common/` (`libraries.resource`, `paths.resource`, `base_web.resource`, `base_api.resource`), locators isolados em `resources/pages/`, keywords reutilizáveis em `resources/keywords/` e helpers Python em `resources/libs/`.
+- **Arquitetura em camadas (DRY + SRP):** camada Python isolada na raiz (`libs/` + `unit_tests/`) e camada Robot separada em `resources/` (`common/`, `pages/`, `keywords/`, `data/`) + `tests/` (`web/`, `api/`).
 - **Imports padronizados e sem caminhos relativos frágeis:** todos os arquivos `.robot` e `.resource` utilizam `${EXECDIR}/resources/...` e variáveis semânticas centralizadas em `paths.resource` (zero `../`).
 - **Isolamento de sessão por teste (Web):** navegador aberto 1 vez por suíte (`Suite Setup`/`Teardown`) e contexto isolado por teste (`New Context` + `New Page` / `Close Context` no `Test Setup`/`Teardown`).
 - **Prevenção de falsos positivos e evidências:** fechamento e verificação `detached` do alerta de erro entre iterações e captura de screenshots (`Take Screenshot`) embutidos automaticamente no `log.html`.
@@ -67,6 +67,11 @@ Suíte offline em **`pytest`** validando os 4 módulos de `resources/libs/` sem 
 
 ```text
 robot-test-template/
+├── libs/
+│   ├── json_payload_helper.py                          # Helper Python: overrides tipados, remoção e validação de tipos/Schema
+│   ├── gerador_cenarios_api.py                         # Pre-run modifier (SuiteVisitor) para cenários de API em .json
+│   ├── planilha_massas.py                              # Biblioteca Python pura de leitura/escrita multi-abas
+│   └── gerador_massas.py                               # Pre-run modifier (SuiteVisitor) para gerar testes por massa
 ├── resources/
 │   ├── common/
 │   │   ├── libraries.resource                          # Bibliotecas padrão e customizadas centralizadas
@@ -100,11 +105,6 @@ robot-test-template/
 │   │       │   └── kws_login.resource                  # Keywords da tela de login + Keyword Template
 │   │       └── test_template_customized/
 │   │           └── kws_checkout.resource               # Keywords modulares orientadas a dicionários (inputs/outputs)
-│   ├── libs/
-│   │   ├── json_payload_helper.py                      # Helper Python: overrides tipados, remoção e validação de tipos
-│   │   ├── gerador_cenarios_api.py                     # Pre-run modifier (SuiteVisitor) para cenários de API em .json
-│   │   ├── planilha_massas.py                          # Biblioteca Python pura de leitura/escrita multi-abas
-│   │   └── gerador_massas.py                           # Pre-run modifier (SuiteVisitor) para gerar testes por massa
 │   └── pages/
 │       ├── login_page.resource                         # Locators da tela de login
 │       └── checkout_page.resource                      # Locators de inventário, carrinho e checkout
@@ -118,10 +118,6 @@ robot-test-template/
 │   │   └── test_template_customized/
 │   │       ├── objetos_api_custom_json.robot           # Exemplo 10: API Data-Driven com JSON livre + FOR
 │   │       └── objetos_api_prerun_json.robot           # Exemplo 11: API Data-Driven com JSON livre + --prerunmodifier
-│   ├── unit/
-│   │   ├── test_json_payload_helper.py                 # Testes unitários (pytest) de payload/tipos/JSON Schema
-│   │   ├── test_planilha_massas.py                     # Testes unitários (pytest) de leitura/escrita multi-abas
-│   │   └── test_prerun_modifiers.py                    # Testes unitários (pytest) dos SuiteVisitors (--prerunmodifier)
 │   └── web/
 │       ├── test_template/
 │       │   ├── login_template_suite.robot              # Exemplo 1: Test Template aplicado na suíte inteira
@@ -131,6 +127,10 @@ robot-test-template/
 │       └── test_template_customized/
 │           ├── checkout_planilha_for.robot             # Exemplo 5 (2A): Planilha multi-abas com FOR + Python
 │           └── checkout_planilha_prerun.robot          # Exemplo 6 (2B): Planilha multi-abas com --prerunmodifier
+├── unit_tests/
+│   ├── test_json_payload_helper.py                     # Testes unitários (pytest) de payload/tipos/JSON Schema
+│   ├── test_planilha_massas.py                         # Testes unitários (pytest) de leitura/escrita multi-abas
+│   └── test_prerun_modifiers.py                        # Testes unitários (pytest) dos SuiteVisitors (--prerunmodifier)
 ├── pyproject.toml                                      # Configuração de pytest e Pyrefly (pythonpath/search-path)
 ├── requirements.txt
 └── README.md
@@ -173,7 +173,7 @@ robot -d results tests/web/test_template/login_template_xlsx.robot
 robot -d results tests/web/test_template_customized/checkout_planilha_for.robot
 
 # Exemplo 6 (Opção 2B): Planilha multi-abas gerando 1 Test Case por massa via --prerunmodifier
-robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
+robot --prerunmodifier libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
 
 # Exemplos 7 a 12: Testes de API REST Data-Driven com JSON tipado e JSON Schema
 robot -d results tests/api/test_template/objetos_api_suite.robot
@@ -181,7 +181,7 @@ robot -d results tests/api/test_template/objetos_api_inline.robot
 robot -d results tests/api/test_template/objetos_api_template_json.robot
 robot -d results tests/api/test_template/objetos_api_contrato_negativo.robot
 robot -d results tests/api/test_template_customized/objetos_api_custom_json.robot
-robot --prerunmodifier resources/libs/gerador_cenarios_api.py:resources/data/arq_json/cenarios_objetos_custom.json -d results tests/api/test_template_customized/objetos_api_prerun_json.robot
+robot --prerunmodifier libs/gerador_cenarios_api.py:resources/data/arq_json/cenarios_objetos_custom.json -d results tests/api/test_template_customized/objetos_api_prerun_json.robot
 
 # Testes unitários (pytest) dos helpers Python (offline, sem browser/rede)
 python -m pytest -v
