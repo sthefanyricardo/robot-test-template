@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation    Exemplo 2: Misturando teste normal e teste com [Template] inline na mesma suíte.
-Resource    ../../../resources/keywords/web/test_template/kws_login.resource
+Resource    ${EXECDIR}/resources/keywords/web/test_template/kws_login.resource
 
 Suite Setup       Abrir Navegador
 Suite Teardown    Fechar Navegador

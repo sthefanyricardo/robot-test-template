@@ -1,8 +1,8 @@
 *** Settings ***
 Documentation    Configurações globais da sessão HTTP e helpers de API REST.
 
-Resource    ./libraries.resource
-Resource    ./paths.resource
+Resource    ${EXECDIR}/resources/common/libraries.resource
+Resource    ${EXECDIR}/resources/common/paths.resource
 
 
 *** Variables ***

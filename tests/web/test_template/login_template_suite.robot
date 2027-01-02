@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation    Exemplo 1: Validações negativas de login usando Test Template no nível da suíte.
 ...    Cada linha em *** Test Cases *** gera um caso de teste independente no relatório.
-Resource    ../../../resources/keywords/web/test_template/kws_login.resource
+Resource    ${EXECDIR}/resources/keywords/web/test_template/kws_login.resource
 
 Suite Setup       Abrir Navegador
 Suite Teardown    Fechar Navegador

@@ -5,7 +5,7 @@ Documentation    Exemplo 6 (Opção 2B): Leitura e escrita em planilha multi-aba
 ...
 ...              Comando para executar:
 ...              robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
-Resource         ../../../resources/keywords/web/test_template_customized/kws_checkout.resource
+Resource         ${EXECDIR}/resources/keywords/web/test_template_customized/kws_checkout.resource
 
 Suite Setup      Inicializar Planilha E Configuracoes    ${DATA_WEB_CHECKOUT_XLSX}    ${RESULT_WEB_CHECKOUT_PRERUN_XLSX}
 Suite Teardown   Fechar Navegador

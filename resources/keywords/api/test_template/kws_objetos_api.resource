@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation    Keywords modulares de teste de API REST (JSONPlaceholder) para abordagens de Test Template e DataDriver.
-Resource         ../../../common/base_api.resource
+Resource         ${EXECDIR}/resources/common/base_api.resource
 
 
 *** Keywords ***

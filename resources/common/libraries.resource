@@ -8,6 +8,6 @@ Library    String
 Library    RequestsLibrary
 
 # Custom Libraries
-Library    ../libs/planilha_massas.py
-Library    ../libs/json_payload_helper.py
+Library    ${EXECDIR}/resources/libs/planilha_massas.py
+Library    ${EXECDIR}/resources/libs/json_payload_helper.py
 Library    ../libs/gerador_massas.py

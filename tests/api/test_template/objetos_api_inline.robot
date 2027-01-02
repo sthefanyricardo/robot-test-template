@@ -2,7 +2,7 @@
 Documentation    Exemplo 8 (API - Teste convencional de sucesso 1x + [Template] inline na mesma suíte):
 ...              O 1º teste executa um fluxo completo CRUD apenas uma vez via crud_objetos.json.
 ...              O 2º teste usa [Template] inline para validar várias combinações tipadas no mesmo caso de teste.
-Resource         ../../../resources/keywords/api/test_template/kws_objetos_api.resource
+Resource         ${EXECDIR}/resources/keywords/api/test_template/kws_objetos_api.resource
 
 Suite Setup      Iniciar Sessao API Objetos
 Suite Teardown   Encerrar Sessao API Objetos

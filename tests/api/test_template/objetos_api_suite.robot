@@ -3,7 +3,7 @@ Documentation    Exemplo 7 (API - Test Template na suíte + [Template] NONE):
 ...              Cada linha em *** Test Cases *** gera 1 caso de teste independente no relatório,
 ...              variando tipos nativos JSON sem usar Format String/Replace String, e o último
 ...              cenário usa [Template] NONE para executar um fluxo CRUD convencional via crud_objetos.json.
-Resource         ../../../resources/keywords/api/test_template/kws_objetos_api.resource
+Resource         ${EXECDIR}/resources/keywords/api/test_template/kws_objetos_api.resource
 
 Suite Setup      Iniciar Sessao API Objetos
 Suite Teardown   Encerrar Sessao API Objetos

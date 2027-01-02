@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation    Keywords da tela de login do SauceDemo.
-Resource    ../../../common/base_web.resource
-Resource    ../../../pages/login_page.resource
+Resource    ${EXECDIR}/resources/common/base_web.resource
+Resource    ${EXECDIR}/resources/pages/login_page.resource
 
 
 *** Keywords ***

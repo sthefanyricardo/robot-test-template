@@ -3,8 +3,8 @@ Documentation    Mapeamento centralizado de caminhos de massas (CSV, XLSX, JSON)
 
 
 *** Variables ***
-${DIR_DATA}                             ${CURDIR}${/}..${/}data
-${DIR_RESULTS}                          ${CURDIR}${/}..${/}..${/}results
+${DIR_DATA}                             ${EXECDIR}${/}resources${/}data
+${DIR_RESULTS}                          ${EXECDIR}${/}results
 
 # --- Arquivos CSV ---
 ${DATA_WEB_LOGIN_CSV}                   ${DIR_DATA}${/}arq_csv${/}login_invalido.csv
