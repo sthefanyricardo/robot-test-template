@@ -1,7 +1,8 @@
 *** Settings ***
 Documentation    Keywords da tela de login do SauceDemo.
-Resource    ${EXECDIR}/resources/common/base_web.resource
-Resource    ${EXECDIR}/resources/pages/login_page.resource
+
+Resource         ${EXECDIR}/resources/common/base_web.resource
+Resource         ${EXECDIR}/resources/pages/login_page.resource
 
 
 *** Keywords ***
@@ -23,4 +24,3 @@ Validar Tentativa De Login Com Erro
     Take Screenshot    filename=evidencia_login_erro_{index}
     Click    ${BTN_CLOSE_ERROR}
     Wait For Elements State    ${MSG_ERROR}    detached
-

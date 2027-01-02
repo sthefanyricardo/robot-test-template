@@ -1,5 +1,6 @@
 *** Settings ***
 Documentation    Keywords de orquestração customizada de API REST (JSON livre via FOR e --prerunmodifier).
+
 Resource         ${EXECDIR}/resources/keywords/api/test_template/kws_objetos_api.resource
 
 

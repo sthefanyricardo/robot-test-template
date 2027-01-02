@@ -1,5 +1,6 @@
 *** Settings ***
 Documentation    Keywords modulares de teste de API REST (JSONPlaceholder) para abordagens de Test Template e DataDriver.
+
 Resource         ${EXECDIR}/resources/common/base_api.resource
 
 
@@ -44,9 +45,9 @@ Remover Objeto Criado Na API
 Criar E Validar Objeto Com Payload
     [Documentation]    Monta o payload tipado, envia POST /posts e valida contrato JSON Schema, ID, valores e tipos.
     [Arguments]    ${overrides}    ${remove_fields}=[]    ${expected_status}=201
-    ${payload}=     Montar Payload Json    ${DATA_API_OBJETO_BASE_JSON}    ${overrides}    ${remove_fields}
+    ${payload}=    Montar Payload Json    ${DATA_API_OBJETO_BASE_JSON}    ${overrides}    ${remove_fields}
     ${response}=    Enviar Criacao De Objeto    ${payload}    ${expected_status}
-    ${body}=        Set Variable    ${response.json()}
+    ${body}=    Set Variable    ${response.json()}
     Validar Contrato Json Schema    ${body}    ${SCHEMA_API_OBJETO_CRIADO_JSON}
     Should Be True    ${body}[id] > 0
     Validar Campos E Tipos Json    ${body}    ${overrides}    ${remove_fields}
@@ -56,7 +57,7 @@ Consultar E Validar Objeto Existente
     [Documentation]    Consulta um registro via GET /posts/{id}, valida contrato JSON Schema e confirma o ID retornado.
     [Arguments]    ${object_id}    ${expected_status}=200
     ${response}=    Consultar Objeto Na API    ${object_id}    ${expected_status}
-    ${body}=        Set Variable    ${response.json()}
+    ${body}=    Set Variable    ${response.json()}
     Validar Contrato Json Schema    ${body}    ${SCHEMA_API_POST_EXISTENTE_JSON}
     Should Be Equal As Integers    ${body}[id]    ${object_id}
     RETURN    ${body}
@@ -65,7 +66,7 @@ Consultar E Validar Objeto Inexistente
     [Documentation]    Consulta um registro inexistente via GET /posts/{id}, valida status 404 e contrato de erro vazio.
     [Arguments]    ${object_id}    ${expected_status}=404
     ${response}=    Consultar Objeto Na API    ${object_id}    ${expected_status}
-    ${body}=        Set Variable    ${response.json()}
+    ${body}=    Set Variable    ${response.json()}
     Validar Contrato Json Schema    ${body}    ${SCHEMA_API_ERRO_404_JSON}
     Should Be Empty    ${body}
     RETURN    ${body}

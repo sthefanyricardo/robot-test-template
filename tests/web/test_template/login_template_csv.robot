@@ -1,9 +1,9 @@
 *** Settings ***
-Documentation    Exemplo 3: Test Template alimentado por arquivo externo (.csv) usando DataDriver.
-...    Cada linha do arquivo resources/data/arq_csv/login_invalido.csv gera dinamicamente um caso de teste.
+Documentation     Exemplo 3: Test Template alimentado por arquivo externo (.csv) usando DataDriver.
+...               Cada linha do arquivo resources/data/arq_csv/login_invalido.csv gera dinamicamente um caso de teste.
 
-Resource    ${EXECDIR}/resources/keywords/web/test_template/kws_login.resource
-Library    DataDriver    file=${DATA_WEB_LOGIN_CSV}    encoding=utf-8    dialect=excel
+Resource          ${EXECDIR}/resources/keywords/web/test_template/kws_login.resource
+Library           DataDriver    file=${DATA_WEB_LOGIN_CSV}    encoding=utf-8    dialect=excel
 
 Suite Setup       Abrir Navegador
 Suite Teardown    Fechar Navegador

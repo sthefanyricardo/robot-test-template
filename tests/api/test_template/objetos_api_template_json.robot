@@ -1,14 +1,15 @@
 *** Settings ***
-Documentation    Exemplo 9 (API - Test Template + DataDriver lendo .json):
-...              Lê cenários diretamente de um arquivo .json preservando tipos nativos
-...              (str, int, float, bool, list, dict aninhado e null) e aplica overrides dinâmicos
-...              sobre um payload base, sem usar Format String ou Replace String.
-Resource         ${EXECDIR}/resources/keywords/api/test_template/kws_objetos_api.resource
-Library          DataDriver    file=${DATA_API_CENARIOS_DATADRIVER_JSON}
+Documentation     Exemplo 9 (API - Test Template + DataDriver lendo .json):
+...               Lê cenários diretamente de um arquivo .json preservando tipos nativos
+...               (str, int, float, bool, list, dict aninhado e null) e aplica overrides dinâmicos
+...               sobre um payload base, sem usar Format String ou Replace String.
 
-Suite Setup      Iniciar Sessao API Objetos
-Suite Teardown   Encerrar Sessao API Objetos
-Test Template    Executar Cenario API Pelo JSON
+Resource          ${EXECDIR}/resources/keywords/api/test_template/kws_objetos_api.resource
+Library           DataDriver    file=${DATA_API_CENARIOS_DATADRIVER_JSON}
+
+Suite Setup       Iniciar Sessao API Objetos
+Suite Teardown    Encerrar Sessao API Objetos
+Test Template     Executar Cenario API Pelo JSON
 
 
 *** Test Cases ***

@@ -1,11 +1,10 @@
 *** Settings ***
 Documentation    Configurações globais do navegador e hooks de ciclo de vida das suítes e testes.
 
-Library    Browser
-Library    ${EXECDIR}/libs/planilha_massas.py
-
-Resource    ${EXECDIR}/resources/common/libraries.resource
-Resource    ${EXECDIR}/resources/common/paths.resource
+Library          Browser
+Library          ${EXECDIR}/libs/planilha_massas.py
+Resource         ${EXECDIR}/resources/common/libraries.resource
+Resource         ${EXECDIR}/resources/common/paths.resource
 
 
 *** Variables ***
