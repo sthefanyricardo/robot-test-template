@@ -15,7 +15,7 @@
         "data.discount": 15.5
       },
       "${remove_fields}": [],
-      "${expected_status}": 200
+      "${expected_status}": 201
     }
   },
   {
@@ -32,7 +32,7 @@
         "data.discount": null
       },
       "${remove_fields}": [],
-      "${expected_status}": 200
+      "${expected_status}": 201
     }
   },
   {
@@ -45,7 +45,7 @@
         "data.price": 2899.0
       },
       "${remove_fields}": ["data.tags", "data.discount"],
-      "${expected_status}": 200
+      "${expected_status}": 201
     }
   },
   {
@@ -60,7 +60,7 @@
         "data.specs.dpi": 16000
       },
       "${remove_fields}": ["data.specs.storageGb"],
-      "${expected_status}": 200
+      "${expected_status}": 201
     }
   }
 ]

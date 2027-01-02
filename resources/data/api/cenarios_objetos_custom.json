@@ -15,7 +15,7 @@
       "data.discount": 5.0
     },
     "remove_fields": [],
-    "expected_status": 200
+    "expected_status": 201
   },
   {
     "id": "API02",
@@ -30,7 +30,7 @@
       "data.discount": null
     },
     "remove_fields": ["data.specs"],
-    "expected_status": 200
+    "expected_status": 201
   },
   {
     "id": "API03",
@@ -42,7 +42,7 @@
       "data": null
     },
     "remove_fields": [],
-    "expected_status": 200
+    "expected_status": 201
   },
   {
     "id": "API04",
@@ -53,6 +53,6 @@
       "name": "Nao Deve Executar"
     },
     "remove_fields": [],
-    "expected_status": 200
+    "expected_status": 201
   }
 ]
