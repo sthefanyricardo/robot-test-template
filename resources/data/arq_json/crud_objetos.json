@@ -1,0 +1,24 @@
+{
+  "tablet_crud": {
+    "overrides": {
+      "name": "Tablet Pro CRUD",
+      "data.price": 3199.50,
+      "data.inStock": true,
+      "data.specs.ramGb": 8
+    },
+    "remove_fields": [],
+    "object_id": 1
+  },
+  "workstation_crud": {
+    "overrides": {
+      "name": "Workstation Pro",
+      "data.year": 2027,
+      "data.price": 9899.90,
+      "data.inStock": true,
+      "data.tags": ["pro", "workstation"],
+      "data.specs.ramGb": 64
+    },
+    "remove_fields": [],
+    "object_id": 1
+  }
+}
