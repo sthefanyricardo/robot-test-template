@@ -49,6 +49,7 @@ robot-test-template/
 ├── resources/
 │   ├── common/
 │   │   ├── libraries.resource                          # Bibliotecas padrão e customizadas centralizadas
+│   │   ├── paths.resource                              # Mapeamento centralizado de caminhos de massas e resultados
 │   │   ├── base_api.resource                           # Configuração da sessão HTTP e helpers de API
 │   │   └── base_web.resource                           # Configuração do navegador e hooks Web (Setup/Teardown)
 │   ├── data/
