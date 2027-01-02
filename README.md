@@ -6,7 +6,7 @@ O objetivo do repositório é servir como guia comparativo e referência de arqu
 
 ## Abordagens e Tipos de Testes Realizados
 
-### 1. Test Template e DataDriver (`tests/test_template/`)
+### 1. Test Template e DataDriver (`tests/web/test_template/`)
 
 Focado em **testes funcionais E2E de autenticação** (cenários positivos e negativos: login válido, usuário bloqueado, senha incorreta, usuário inexistente e campos obrigatórios em branco):
 
@@ -15,7 +15,7 @@ Focado em **testes funcionais E2E de autenticação** (cenários positivos e neg
 - **`login_template_csv.robot`:** leitura de massa externa em **`.csv`** com `robotframework-datadriver`.
 - **`login_template_xlsx.robot`:** leitura de massa externa em **Excel (`.xlsx`)** com seleção de aba (`sheet_name`) e atribuição dinâmica de `[Tags]` por linha.
 
-### 2. Planilha Multi-abas com Python Puro (`tests/test_template_customized/`)
+### 2. Planilha Multi-abas com Python Puro (`tests/web/test_template_customized/`)
 
 Focado em **testes funcionais E2E de jornada completa de compra** (login, ordenação de produtos, inclusão de 1 ou 2 itens no carrinho e checkout — cobrindo cenários positivos de compra simples/múltipla e cenário negativo de CEP obrigatório), **sem usar `Test Template` nem `DataDriver`**:
 
@@ -45,47 +45,51 @@ Focado em **testes automatizados de API REST** (`POST /posts`, `GET /posts/{id}`
 ```text
 robot-test-template/
 ├── resources/
-│   ├── base_api.resource                           # Configuração da sessão HTTP e helpers de API
-│   ├── base_web.resource                           # Configuração do navegador e hooks Web (Setup/Teardown)
+│   ├── base_api.resource                               # Configuração da sessão HTTP e helpers de API
+│   ├── base_web.resource                               # Configuração do navegador e hooks Web (Setup/Teardown)
 │   ├── data/
-│   │   ├── api/
-│   │   │   ├── objeto_base.json                    # Payload molde tipado (str, int, float, bool, list, dict, null)
-│   │   │   ├── crud_objetos.json                   # Cenários nomeados em JSON para testes convencionais CRUD
-│   │   │   ├── cenarios_objetos_datadriver.json    # Massa JSON no formato nativo do DataDriver
-│   │   │   └── cenarios_objetos_custom.json        # Massa JSON livre para execução via FOR e --prerunmodifier
-│   │   ├── login_invalido.csv                      # Massa externa em CSV (DataDriver)
-│   │   ├── login_invalido.xlsx                     # Massa externa em Excel (DataDriver)
-│   │   └── massa_checkout_saucedemo.xlsx           # Planilha multi-abas (Resumo, Ambiente, URLs, Parametros)
+│   │   ├── arq_csv/
+│   │   │   └── login_invalido.csv                      # Massa externa em CSV (DataDriver)
+│   │   ├── arq_json/
+│   │   │   ├── objeto_base.json                        # Payload molde tipado (str, int, float, bool, list, dict, null)
+│   │   │   ├── crud_objetos.json                       # Cenários nomeados em JSON para testes convencionais CRUD
+│   │   │   ├── cenarios_objetos_datadriver.json        # Massa JSON no formato nativo do DataDriver
+│   │   │   └── cenarios_objetos_custom.json            # Massa JSON livre para execução via FOR e --prerunmodifier
+│   │   └── arq_xlsx/
+│   │       ├── login_invalido.xlsx                     # Massa externa em Excel (DataDriver)
+│   │       └── massa_checkout_saucedemo.xlsx           # Planilha multi-abas (Resumo, Ambiente, URLs, Parametros)
 │   ├── keywords/
 │   │   ├── api/
-│   │   │   └── kws_objetos_api.resource            # Keywords de API REST reutilizáveis (RequestsLibrary)
-│   │   ├── test_template/
-│   │   │   └── kws_login.resource                  # Keywords da tela de login + Keyword Template
-│   │   └── test_template_customized/
-│   │       └── kws_checkout.resource               # Keywords modulares orientadas a dicionários (inputs/outputs)
+│   │   │   └── kws_objetos_api.resource                # Keywords de API REST reutilizáveis (RequestsLibrary)
+│   │   └── web/
+│   │       ├── test_template/
+│   │       │   └── kws_login.resource                  # Keywords da tela de login + Keyword Template
+│   │       └── test_template_customized/
+│   │           └── kws_checkout.resource               # Keywords modulares orientadas a dicionários (inputs/outputs)
 │   ├── libs/
-│   │   ├── json_payload_helper.py                  # Helper Python: overrides tipados, remoção e validação de tipos
-│   │   ├── gerador_cenarios_api.py                 # Pre-run modifier (SuiteVisitor) para cenários de API em .json
-│   │   ├── planilha_massas.py                      # Biblioteca Python pura de leitura/escrita multi-abas
-│   │   └── gerador_massas.py                       # Pre-run modifier (SuiteVisitor) para gerar testes por massa
+│   │   ├── json_payload_helper.py                      # Helper Python: overrides tipados, remoção e validação de tipos
+│   │   ├── gerador_cenarios_api.py                     # Pre-run modifier (SuiteVisitor) para cenários de API em .json
+│   │   ├── planilha_massas.py                          # Biblioteca Python pura de leitura/escrita multi-abas
+│   │   └── gerador_massas.py                           # Pre-run modifier (SuiteVisitor) para gerar testes por massa
 │   └── pages/
-│       ├── login_page.resource                     # Locators da tela de login
-│       └── checkout_page.resource                  # Locators de inventário, carrinho e checkout
+│       ├── login_page.resource                         # Locators da tela de login
+│       └── checkout_page.resource                      # Locators de inventário, carrinho e checkout
 ├── tests/
 │   ├── api/
-│   │   ├── objetos_api_suite.robot                 # Exemplo 7: API com Test Template na suíte + [Template] NONE
-│   │   ├── objetos_api_inline.robot                # Exemplo 8: API com teste de sucesso (1x) + [Template] inline
-│   │   ├── objetos_api_template_json.robot         # Exemplo 9: API Data-Driven com Test Template + DataDriver (.json)
-│   │   ├── objetos_api_custom_json.robot           # Exemplo 10: API Data-Driven com JSON livre + FOR
-│   │   └── objetos_api_prerun_json.robot           # Exemplo 11: API Data-Driven com JSON livre + --prerunmodifier
-│   ├── test_template/
-│   │   ├── login_template_suite.robot              # Exemplo 1: Test Template aplicado na suíte inteira
-│   │   ├── login_template_inline.robot             # Exemplo 2: [Template] inline misturado com teste normal
-│   │   ├── login_template_csv.robot                # Exemplo 3: Test Template lendo .csv com DataDriver
-│   │   └── login_template_xlsx.robot               # Exemplo 4: Test Template lendo .xlsx com DataDriver
-│   └── test_template_customized/
-│       ├── checkout_planilha_for.robot             # Exemplo 5 (2A): Planilha multi-abas com FOR + Python
-│       └── checkout_planilha_prerun.robot          # Exemplo 6 (2B): Planilha multi-abas com --prerunmodifier
+│   │   ├── objetos_api_suite.robot                     # Exemplo 7: API com Test Template na suíte + [Template] NONE
+│   │   ├── objetos_api_inline.robot                    # Exemplo 8: API com teste de sucesso (1x) + [Template] inline
+│   │   ├── objetos_api_template_json.robot             # Exemplo 9: API Data-Driven com Test Template + DataDriver (.json)
+│   │   ├── objetos_api_custom_json.robot               # Exemplo 10: API Data-Driven com JSON livre + FOR
+│   │   └── objetos_api_prerun_json.robot               # Exemplo 11: API Data-Driven com JSON livre + --prerunmodifier
+│   └── web/
+│       ├── test_template/
+│       │   ├── login_template_suite.robot              # Exemplo 1: Test Template aplicado na suíte inteira
+│       │   ├── login_template_inline.robot             # Exemplo 2: [Template] inline misturado com teste normal
+│       │   ├── login_template_csv.robot                # Exemplo 3: Test Template lendo .csv com DataDriver
+│       │   └── login_template_xlsx.robot               # Exemplo 4: Test Template lendo .xlsx com DataDriver
+│       └── test_template_customized/
+│           ├── checkout_planilha_for.robot             # Exemplo 5 (2A): Planilha multi-abas com FOR + Python
+│           └── checkout_planilha_prerun.robot          # Exemplo 6 (2B): Planilha multi-abas com --prerunmodifier
 ├── requirements.txt
 └── README.md
 ```
@@ -114,24 +118,24 @@ robot -d results tests
 # Executar vendo o navegador aberto
 robot -d results -v HEADLESS:False tests
 
-# Executar apenas um exemplo específico
-robot -d results tests/test_template/login_template_suite.robot
-robot -d results tests/test_template/login_template_inline.robot
-robot -d results tests/test_template/login_template_csv.robot
-robot -d results tests/test_template/login_template_xlsx.robot
+# Executar apenas um exemplo Web específico
+robot -d results tests/web/test_template/login_template_suite.robot
+robot -d results tests/web/test_template/login_template_inline.robot
+robot -d results tests/web/test_template/login_template_csv.robot
+robot -d results tests/web/test_template/login_template_xlsx.robot
 
 # Exemplo 5 (Opção 2A): Planilha multi-abas com FOR + leitura/escrita em Python
-robot -d results tests/test_template_customized/checkout_planilha_for.robot
+robot -d results tests/web/test_template_customized/checkout_planilha_for.robot
 
 # Exemplo 6 (Opção 2B): Planilha multi-abas gerando 1 Test Case por massa via --prerunmodifier
-robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/massa_checkout_saucedemo.xlsx -d results tests/test_template_customized/checkout_planilha_prerun.robot
+robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
 
 # Exemplos 7 a 11: Testes de API REST Data-Driven com JSON tipado
 robot -d results tests/api/objetos_api_suite.robot
 robot -d results tests/api/objetos_api_inline.robot
 robot -d results tests/api/objetos_api_template_json.robot
 robot -d results tests/api/objetos_api_custom_json.robot
-robot --prerunmodifier resources/libs/gerador_cenarios_api.py:resources/data/api/cenarios_objetos_custom.json -d results tests/api/objetos_api_prerun_json.robot
+robot --prerunmodifier resources/libs/gerador_cenarios_api.py:resources/data/arq_json/cenarios_objetos_custom.json -d results tests/api/objetos_api_prerun_json.robot
 ```
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
