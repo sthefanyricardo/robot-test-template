@@ -15,6 +15,7 @@ def planilha_temporaria(tmp_path: Path) -> Path:
     wb = openpyxl.Workbook()
 
     ws_resumo = wb.active
+    assert ws_resumo is not None
     ws_resumo.title = "Resumo"
     ws_resumo.append(["id_massa", "executar", "nome_cenario", "tags", "resultado", "data_execucao", "tempo_segundos", "mensagem_erro"])
     ws_resumo.append(["T01", "SIM", "Cenario ativo 1", "smoke, positivo", "", "", "", ""])

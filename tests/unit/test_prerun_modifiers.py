@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from robot.running import TestSuite as RobotSuite
+from robot.running import Keyword, TestSuite as RobotSuite
 
 from resources.libs import gerador_cenarios_api, gerador_massas
 
@@ -32,8 +32,10 @@ def test_gerador_massas_expoe_alias_e_cria_testes_ativos_com_hooks():
     primeiro = suite.tests[0]
     assert primeiro.setup.name == "Iniciar Execucao Da Massa"
     assert primeiro.teardown.name == "Finalizar Execucao Da Massa"
-    assert primeiro.body[0].name == "Executar Cenario De Massa"
-    assert list(primeiro.body[0].args) == ["M01"]
+    passo = primeiro.body[0]
+    assert isinstance(passo, Keyword)
+    assert passo.name == "Executar Cenario De Massa"
+    assert list(passo.args) == ["M01"]
     assert "checkout" in list(primeiro.tags)
 
 
@@ -54,6 +56,8 @@ def test_gerador_cenarios_api_expoe_alias_e_filtra_cenarios_inativos():
     assert all("API04" not in n for n in nomes)
 
     primeiro = suite.tests[0]
-    assert primeiro.body[0].name == "Executar Cenario API Por ID"
-    assert list(primeiro.body[0].args) == ["API01"]
+    passo = primeiro.body[0]
+    assert isinstance(passo, Keyword)
+    assert passo.name == "Executar Cenario API Por ID"
+    assert list(passo.args) == ["API01"]
     assert "prerun" in list(primeiro.tags)
