@@ -90,7 +90,7 @@ def carregar_cenarios_json(caminho_json: str, somente_ativos: bool = True) -> li
 def buscar_cenario_json_por_id(caminho_json: str, cenario_id: str) -> dict:
     """Busca um cenário específico pelo campo 'id' dentro do arquivo .json."""
     for cenario in carregar_cenarios_json(caminho_json, somente_ativos=False):
-        if str(cenario.get("id", "")).strip() == str(cenario_id).strip():
+        if str(cenario.get("id", "")).strip() == cenario_id.strip():
             return cenario
     raise ValueError(f"Cenário '{cenario_id}' não encontrado em '{caminho_json}'.")
 
