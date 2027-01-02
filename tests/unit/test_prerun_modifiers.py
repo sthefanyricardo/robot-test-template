@@ -1,15 +1,12 @@
 """Testes unitários para os Pre-run Modifiers (gerador_massas.py e gerador_cenarios_api.py)."""
 
 from pathlib import Path
-import sys
 
 from robot.running import TestSuite as RobotSuite
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT_DIR / "resources" / "libs"))
+from resources.libs import gerador_cenarios_api, gerador_massas
 
-import gerador_massas
-import gerador_cenarios_api
+ROOT_DIR = Path(__file__).resolve().parents[2]
 
 
 XLSX_CHECKOUT = ROOT_DIR / "resources" / "data" / "arq_xlsx" / "massa_checkout_saucedemo.xlsx"

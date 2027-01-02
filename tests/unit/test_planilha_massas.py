@@ -1,15 +1,11 @@
 """Testes unitários para resources/libs/planilha_massas.py."""
 
 from pathlib import Path
-import sys
 
 import openpyxl
 import pytest
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT_DIR / "resources" / "libs"))
-
-import planilha_massas as pm
+from resources.libs import planilha_massas as pm
 
 
 @pytest.fixture
