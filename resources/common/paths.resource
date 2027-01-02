@@ -20,3 +20,9 @@ ${DATA_API_OBJETO_BASE_JSON}            ${DIR_DATA}${/}arq_json${/}objeto_base.j
 ${DATA_API_CRUD_JSON}                   ${DIR_DATA}${/}arq_json${/}crud_objetos.json
 ${DATA_API_CENARIOS_DATADRIVER_JSON}    ${DIR_DATA}${/}arq_json${/}cenarios_objetos_datadriver.json
 ${DATA_API_CENARIOS_CUSTOM_JSON}        ${DIR_DATA}${/}arq_json${/}cenarios_objetos_custom.json
+${DATA_API_CENARIOS_NEGATIVOS_JSON}     ${DIR_DATA}${/}arq_json${/}cenarios_api_negativos.json
+
+# --- Contratos JSON Schema ---
+${SCHEMA_API_OBJETO_CRIADO_JSON}        ${DIR_DATA}${/}arq_json${/}schemas${/}objeto_criado_schema.json
+${SCHEMA_API_POST_EXISTENTE_JSON}       ${DIR_DATA}${/}arq_json${/}schemas${/}post_existente_schema.json
+${SCHEMA_API_ERRO_404_JSON}             ${DIR_DATA}${/}arq_json${/}schemas${/}erro_nao_encontrado_schema.json
