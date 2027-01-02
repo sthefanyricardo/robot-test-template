@@ -42,21 +42,33 @@ Remover Objeto Criado Na API
     DELETE On Session    ${API_SESSION_ALIAS}    /posts/${object_id}    expected_status=200
 
 Criar E Validar Objeto Com Payload
-    [Documentation]    Monta o payload tipado, envia POST /posts e valida ID, valores e tipos retornados.
+    [Documentation]    Monta o payload tipado, envia POST /posts e valida contrato JSON Schema, ID, valores e tipos.
     [Arguments]    ${overrides}    ${remove_fields}=[]    ${expected_status}=201
     ${payload}=     Montar Payload Json    ${DATA_API_OBJETO_BASE_JSON}    ${overrides}    ${remove_fields}
     ${response}=    Enviar Criacao De Objeto    ${payload}    ${expected_status}
     ${body}=        Set Variable    ${response.json()}
+    Validar Contrato Json Schema    ${body}    ${SCHEMA_API_OBJETO_CRIADO_JSON}
     Should Be True    ${body}[id] > 0
     Validar Campos E Tipos Json    ${body}    ${overrides}    ${remove_fields}
     RETURN    ${payload}    ${body}
 
 Consultar E Validar Objeto Existente
-    [Documentation]    Consulta um registro via GET /posts/{id} e valida se o ID retornado corresponde.
+    [Documentation]    Consulta um registro via GET /posts/{id}, valida contrato JSON Schema e confirma o ID retornado.
     [Arguments]    ${object_id}    ${expected_status}=200
     ${response}=    Consultar Objeto Na API    ${object_id}    ${expected_status}
-    Should Be Equal As Integers    ${response.json()}[id]    ${object_id}
-    RETURN    ${response.json()}
+    ${body}=        Set Variable    ${response.json()}
+    Validar Contrato Json Schema    ${body}    ${SCHEMA_API_POST_EXISTENTE_JSON}
+    Should Be Equal As Integers    ${body}[id]    ${object_id}
+    RETURN    ${body}
+
+Consultar E Validar Objeto Inexistente
+    [Documentation]    Consulta um registro inexistente via GET /posts/{id}, valida status 404 e contrato de erro vazio.
+    [Arguments]    ${object_id}    ${expected_status}=404
+    ${response}=    Consultar Objeto Na API    ${object_id}    ${expected_status}
+    ${body}=        Set Variable    ${response.json()}
+    Validar Contrato Json Schema    ${body}    ${SCHEMA_API_ERRO_404_JSON}
+    Should Be Empty    ${body}
+    RETURN    ${body}
 
 Atualizar E Validar Objeto Existente
     [Documentation]    Atualiza um registro via PUT /posts/{id} e valida campos e tipos retornados.
