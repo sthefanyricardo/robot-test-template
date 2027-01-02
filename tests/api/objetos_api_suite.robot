@@ -20,5 +20,4 @@ Deve executar ciclo CRUD completo (POST, GET, PUT e DELETE) com sucesso
     [Documentation]    Usa [Template] NONE para desativar o Test Template global apenas neste cenário.
     [Tags]        api    smoke    positivo    crud
     [Template]    NONE
-    Executar Ciclo CRUD Completo De Objeto
-    ...    {"name": "Tablet Pro CRUD", "data.price": 3199.50, "data.inStock": true, "data.specs.ramGb": 8}
+    Executar Ciclo CRUD Completo Por Cenario    tablet_crud

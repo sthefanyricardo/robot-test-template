@@ -12,8 +12,7 @@ Suite Teardown   Encerrar Sessao API Objetos
 Deve criar consultar atualizar e remover um objeto completo na API com sucesso
     [Documentation]    Teste convencional executado somente uma vez (sem template).
     [Tags]    api    smoke    positivo
-    Executar Ciclo CRUD Completo De Objeto
-    ...    {"name": "Workstation Pro", "data.year": 2027, "data.price": 9899.90, "data.inStock": true, "data.tags": ["pro", "workstation"], "data.specs.ramGb": 64}
+    Executar Ciclo CRUD Completo Por Cenario    workstation_crud
 
 Deve criar objetos variando tipos de dados e remocoes via template inline
     [Documentation]    Todas as linhas abaixo são executadas mesmo que uma falhe.
