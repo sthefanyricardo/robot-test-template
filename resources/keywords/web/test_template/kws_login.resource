@@ -7,12 +7,14 @@ Resource         ${EXECDIR}/resources/pages/login_page.resource
 
 *** Keywords ***
 Realizar Login
+    [Documentation]    Preenche usuário e senha na tela de login do SauceDemo e aciona o botão de entrada.
     [Arguments]    ${username}    ${password}
     Fill Text    ${INPUT_USERNAME}    ${username}
     Fill Text    ${INPUT_PASSWORD}    ${password}
     Click    ${BTN_LOGIN}
 
 Validar Login Com Sucesso
+    [Documentation]    Confirma a exibição da página Products após login válido e captura evidência.
     Get Text    ${TITLE_PRODUCTS}    ==    Products
     Take Screenshot    filename=evidencia_login_sucesso_{index}
 
