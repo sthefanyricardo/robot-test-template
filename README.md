@@ -29,12 +29,20 @@ Focado em **testes automatizados de API REST** (`POST /posts`, `GET /posts/{id}`
 
 - Preserva **múltiplos tipos nativos JSON** (`str`, `int`, `float`, `bool`, `list`, objeto aninhado `dict` e `null`), permite alterar campos aninhados via *dot-notation* (`data.specs.ramGb`) e remover chaves dinamicamente (`remove_fields`) sem duplicar templates nem keywords.
 - **`tests/api/test_template/`** (abordagens nativas e `DataDriver`):
-  - **`objetos_api_suite.robot`:** `Test Template` aplicado na suíte inteira + cenário convencional com **`[Template]    NONE`** executando ciclo completo `POST → GET → PUT → DELETE` via `crud_objetos.json`.
+  - **`objetos_api_suite.robot`:** `Test Template` aplicado na suíte inteira + cenário convencional com **`[Template]    NONE`** executando ciclo completo `POST → GET → PUT → DELETE` via `crud_objetos.json` (com validação de contrato JSON Schema).
   - **`objetos_api_inline.robot`:** teste convencional de sucesso executado **somente 1 vez** + `[Template]` inline variando tipos de dados no mesmo arquivo.
   - **`objetos_api_template_json.robot`:** `Test Template` + `DataDriver` lendo massa diretamente em `.json` (1 Test Case independente por cenário no relatório).
+  - **`objetos_api_contrato_negativo.robot`:** cenários negativos reais **`404 Not Found`** (ID inexistente, `0`, `-1`, alfanumérico) + validação de contrato **JSON Schema** via `DataDriver`.
 - **`tests/api/test_template_customized/`** (orquestração customizada em Python puro):
   - **`objetos_api_custom_json.robot`:** mesma keyword reutilizada via `FOR` + `Run Keyword And Continue On Failure` lendo `.json` livre (respeitando filtro `executar: true/false`).
   - **`objetos_api_prerun_json.robot`:** geração dinâmica de **1 Test Case independente por cenário ativo do `.json`** via **`--prerunmodifier` (`SuiteVisitor`)** em Python (`gerador_cenarios_api.py`).
+
+### 4. Testes Unitários das Libs Python (`tests/unit/`)
+
+Suíte offline em **`pytest`** validando os 4 módulos de `resources/libs/` sem depender de navegador ou rede:
+- **`test_json_payload_helper.py`:** overrides aninhados, preservação estrita de tipos (`bool` vs `int` vs `str`), remoção de chaves, JSON Schema e filtros de cenários.
+- **`test_planilha_massas.py`:** cópia de planilha, abas chave/valor, filtro `executar=SIM/NAO`, gravação dinâmica de outputs variáveis e auditoria na aba `Resumo`.
+- **`test_prerun_modifiers.py`:** geração dinâmica de `TestCase` via `SuiteVisitor` em `gerador_massas.py` e `gerador_cenarios_api.py`.
 
 ### Boas Práticas Aplicadas
 
@@ -56,10 +64,15 @@ robot-test-template/
 │   │   ├── arq_csv/
 │   │   │   └── login_invalido.csv                      # Massa externa em CSV (DataDriver)
 │   │   ├── arq_json/
+│   │   │   ├── schemas/
+│   │   │   │   ├── objeto_criado_schema.json           # JSON Schema do contrato POST 201
+│   │   │   │   ├── post_existente_schema.json          # JSON Schema do contrato GET 200
+│   │   │   │   └── erro_nao_encontrado_schema.json     # JSON Schema do contrato GET 404
 │   │   │   ├── objeto_base.json                        # Payload molde tipado (str, int, float, bool, list, dict, null)
 │   │   │   ├── crud_objetos.json                       # Cenários nomeados em JSON para testes convencionais CRUD
 │   │   │   ├── cenarios_objetos_datadriver.json        # Massa JSON no formato nativo do DataDriver
-│   │   │   └── cenarios_objetos_custom.json            # Massa JSON livre para execução via FOR e --prerunmodifier
+│   │   │   ├── cenarios_objetos_custom.json            # Massa JSON livre para execução via FOR e --prerunmodifier
+│   │   │   └── cenarios_api_negativos.json             # Massa JSON negativa (404) para DataDriver
 │   │   └── arq_xlsx/
 │   │       ├── login_invalido.xlsx                     # Massa externa em Excel (DataDriver)
 │   │       └── massa_checkout_saucedemo.xlsx           # Planilha multi-abas (Resumo, Ambiente, URLs, Parametros)
@@ -87,10 +100,15 @@ robot-test-template/
 │   │   ├── test_template/
 │   │   │   ├── objetos_api_suite.robot                 # Exemplo 7: API com Test Template na suíte + [Template] NONE
 │   │   │   ├── objetos_api_inline.robot                # Exemplo 8: API com teste de sucesso (1x) + [Template] inline
-│   │   │   └── objetos_api_template_json.robot         # Exemplo 9: API Data-Driven com Test Template + DataDriver (.json)
+│   │   │   ├── objetos_api_template_json.robot         # Exemplo 9: API Data-Driven com Test Template + DataDriver (.json)
+│   │   │   └── objetos_api_contrato_negativo.robot     # Exemplo 12: API cenários negativos 404 + JSON Schema
 │   │   └── test_template_customized/
 │   │       ├── objetos_api_custom_json.robot           # Exemplo 10: API Data-Driven com JSON livre + FOR
 │   │       └── objetos_api_prerun_json.robot           # Exemplo 11: API Data-Driven com JSON livre + --prerunmodifier
+│   ├── unit/
+│   │   ├── test_json_payload_helper.py                 # Testes unitários (pytest) de payload/tipos/JSON Schema
+│   │   ├── test_planilha_massas.py                     # Testes unitários (pytest) de leitura/escrita multi-abas
+│   │   └── test_prerun_modifiers.py                    # Testes unitários (pytest) dos SuiteVisitors (--prerunmodifier)
 │   └── web/
 │       ├── test_template/
 │       │   ├── login_template_suite.robot              # Exemplo 1: Test Template aplicado na suíte inteira
@@ -140,12 +158,16 @@ robot -d results tests/web/test_template_customized/checkout_planilha_for.robot
 # Exemplo 6 (Opção 2B): Planilha multi-abas gerando 1 Test Case por massa via --prerunmodifier
 robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
 
-# Exemplos 7 a 11: Testes de API REST Data-Driven com JSON tipado
+# Exemplos 7 a 12: Testes de API REST Data-Driven com JSON tipado e JSON Schema
 robot -d results tests/api/test_template/objetos_api_suite.robot
 robot -d results tests/api/test_template/objetos_api_inline.robot
 robot -d results tests/api/test_template/objetos_api_template_json.robot
+robot -d results tests/api/test_template/objetos_api_contrato_negativo.robot
 robot -d results tests/api/test_template_customized/objetos_api_custom_json.robot
 robot --prerunmodifier resources/libs/gerador_cenarios_api.py:resources/data/arq_json/cenarios_objetos_custom.json -d results tests/api/test_template_customized/objetos_api_prerun_json.robot
+
+# Testes unitários (pytest) dos helpers Python (offline, sem browser/rede)
+python -m pytest tests/unit -v
 ```
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
