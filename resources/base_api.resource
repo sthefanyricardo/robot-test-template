@@ -1,17 +1,18 @@
 *** Settings ***
-Documentation    Configurações globais do navegador e hooks de ciclo de vida das suítes e testes.
+Documentation    Configurações globais da sessão HTTP e helpers de API REST.
 
 Library          RequestsLibrary
 Library          ./libs/json_payload_helper.py
 
 
 *** Variables ***
-${API_BASE_URL}        https://api.restful-api.dev
-${API_SESSION_ALIAS}   restful_api
+${API_BASE_URL}        https://jsonplaceholder.typicode.com
+${API_SESSION_ALIAS}   jsonplaceholder_api
+
 
 *** Keywords ***
 Iniciar Sessao API Objetos
-    [Documentation]    Cria a sessão HTTP reutilizável para os testes da API de objetos.
+    [Documentation]    Cria a sessão HTTP reutilizável para os testes da API REST.
     Create Session    ${API_SESSION_ALIAS}    ${API_BASE_URL}    verify=${True}
 
 Encerrar Sessao API Objetos
@@ -19,12 +20,12 @@ Encerrar Sessao API Objetos
     Delete All Sessions
 
 Enviar Criacao De Objeto
-    [Documentation]    Envia o dicionário Python como JSON tipado via POST /objects e valida o status HTTP.
-    [Arguments]    ${payload}    ${expected_status}=200
+    [Documentation]    Envia o dicionário Python como JSON tipado via POST /posts e valida o status HTTP.
+    [Arguments]    ${payload}    ${expected_status}=201
     ${status_esperado}=    Convert To String    ${expected_status}
     ${response}=    POST On Session
     ...    ${API_SESSION_ALIAS}
-    ...    /objects
+    ...    /posts
     ...    json=${payload}
     ...    expected_status=${status_esperado}
     RETURN    ${response}
