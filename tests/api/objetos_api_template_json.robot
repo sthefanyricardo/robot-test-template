@@ -12,7 +12,7 @@ Test Template    Executar Cenario API Pelo JSON
 
 
 *** Test Cases ***
-Criar objeto via JSON DataDriver    Default    Default    200
+Criar objeto via JSON DataDriver    Default    Default    201
 
 
 *** Keywords ***
