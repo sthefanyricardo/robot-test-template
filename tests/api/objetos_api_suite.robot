@@ -20,15 +20,5 @@ Deve executar ciclo CRUD completo (POST, GET, PUT e DELETE) com sucesso
     [Documentation]    Usa [Template] NONE para desativar o Test Template global apenas neste cenário.
     [Tags]        api    smoke    positivo    crud
     [Template]    NONE
-    ${overrides}=    Set Variable    {"name": "Tablet Pro CRUD", "data.price": 3199.50, "data.inStock": true, "data.specs.ramGb": 8}
-    ${payload}=      Montar Payload Json    ${PAYLOAD_BASE_JSON}    ${overrides}    []
-    ${resp_post}=    Enviar Criacao De Objeto    ${payload}    201
-    Validar Campos E Tipos Json    ${resp_post.json()}    ${overrides}    []
-
-    ${resp_get}=     Consultar Objeto Na API    1    200
-    Should Be Equal As Integers    ${resp_get.json()}[id]    1
-
-    ${resp_put}=     Atualizar Objeto Na API    1    ${payload}    200
-    Validar Campos E Tipos Json    ${resp_put.json()}    ${overrides}    []
-
-    Remover Objeto Criado Na API    1
+    Executar Ciclo CRUD Completo De Objeto
+    ...    {"name": "Tablet Pro CRUD", "data.price": 3199.50, "data.inStock": true, "data.specs.ramGb": 8}
