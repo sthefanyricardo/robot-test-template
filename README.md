@@ -1,5 +1,8 @@
 # robot-test-template
 
+[![CI - Robot Framework & Pytest](https://github.com/sthefanyricardo/robot-test-template/actions/workflows/ci.yml/badge.svg)](https://github.com/sthefanyricardo/robot-test-template/actions/workflows/ci.yml)
+[![Portal de Evidências QA](https://img.shields.io/badge/GitHub%20Pages-Portal%20de%20Evid%C3%AAncias%20QA-217346?logo=githubpages&logoColor=white)](https://sthefanyricardo.github.io/robot-test-template/)
+
 Projeto prático e guia de referência em **Robot Framework** para **testes orientados a dados (Data-Driven Testing — DDT)** cobrindo três frentes complementares:
 
 - **Testes Web E2E** com **Browser Library (Playwright)** contra o e-commerce demo [SauceDemo](https://www.saucedemo.com/) (autenticação, carrinho e checkout);
@@ -12,7 +15,7 @@ O objetivo do repositório é comparar lado a lado a evolução desde os recurso
 | :--- | :--- | :--- | :--- |
 | **Web E2E** (`tests/web/`) | [SauceDemo](https://www.saucedemo.com/) | `Browser` (Playwright), `DataDriver`, `openpyxl` | `Test Template` (suíte + `[Template] NONE`, inline), CSV, XLSX, Planilha multi-abas (`FOR` e `--prerunmodifier`) |
 | **API REST** (`tests/api/`) | [JSONPlaceholder](https://jsonplaceholder.typicode.com/) | `RequestsLibrary`, `DataDriver`, `jsonschema` | `Test Template` (suíte + `[Template] NONE`, inline), JSON nativo, Payload Base + Overrides, `404` + JSON Schema, `FOR` e `--prerunmodifier` |
-| **Unitários** (`unit_tests/`) | `libs/*.py` | `pytest`, `openpyxl`, `jsonschema` | Validação offline de helpers de JSON, planilhas multi-abas e `SuiteVisitor` |
+| **Unitários** (`unit_tests/`) | `libs/*.py` | `pytest`, `openpyxl`, `jsonschema` | Validação offline de helpers de JSON, planilhas multi-abas (incl. `FileLock` e estilos), `SuiteVisitor` e gerador do portal |
 
 ## Abordagens e Tipos de Testes Realizados
 
@@ -30,6 +33,7 @@ Focado em **testes funcionais E2E de autenticação** (cenários positivos e neg
 Focado em **testes funcionais E2E de jornada completa de compra** (login, ordenação de produtos, inclusão de 1 ou 2 itens no carrinho e checkout — cobrindo cenários positivos de compra simples/múltipla e cenário negativo de CEP obrigatório), **sem usar `Test Template` nem `DataDriver`**:
 
 - Planilha estruturada em 4 abas carregadas como **dicionários** (`Resumo`, `Ambiente`, `URLs` e `Parametros`), com filtro `executar=SIM/NAO`, múltiplos inputs por massa e **gravação dinâmica de outputs variáveis** (criando colunas automaticamente pelo cabeçalho) + auditoria (`resultado`, `data_execucao`, `tempo_segundos`, `mensagem_erro`) em cópia de saída dentro de `results/`.
+- **Padronização visual semântica no Excel (`.xlsx`):** cores distintas por objetivo (Azul = inputs, Verde = outputs dinâmicos e auditoria, Laranja = controle no `Resumo`, Roxo = `Ambiente`, Azul-petróleo = `URLs`, Cinza-ardósia = metadados DataDriver), badges de status (`PASS`/`FAIL`/`SIM`/`NAO`), bordas, zebra, painéis congelados (`A2`/`B2`) e auto-ajuste automático de largura mesmo nas colunas criadas em tempo de execução.
 - **`checkout_planilha_for.robot`:** orquestração via laço **`FOR` + `TRY / EXCEPT / FINALLY`** com `Run Keyword And Continue On Failure`.
 - **`checkout_planilha_prerun.robot`:** geração dinâmica de **1 Test Case independente por massa** via **`--prerunmodifier` (`SuiteVisitor`)** em Python, usando `${TEST STATUS}` e `${TEST MESSAGE}` nativos no `Test Teardown`.
 
@@ -49,11 +53,12 @@ Focado em **testes automatizados de API REST** (`POST /posts`, `GET /posts/{id}`
 
 ### 4. Testes Unitários das Libs Python (`unit_tests/`)
 
-Suíte offline em **`pytest`** validando os 4 módulos de `libs/` sem depender de navegador ou rede:
+Suíte offline em **`pytest`** validando os 5 módulos de `libs/` sem depender de navegador ou rede:
 
 - **`test_json_payload_helper.py`:** overrides aninhados, preservação estrita de tipos (`bool` vs `int` vs `str`), remoção de chaves, JSON Schema e filtros de cenários.
-- **`test_planilha_massas.py`:** cópia de planilha, abas chave/valor, filtro `executar=SIM/NAO`, gravação dinâmica de outputs variáveis e auditoria na aba `Resumo`.
+- **`test_planilha_massas.py`:** cópia de planilha, abas chave/valor, filtro `executar=SIM/NAO`, gravação dinâmica de outputs variáveis, auditoria na aba `Resumo`, escrita concorrente com `FileLock`/`PABOTEXECUTIONPOOLID` e padronização visual semântica (cores, bordas, badges e auto-largura).
 - **`test_prerun_modifiers.py`:** geração dinâmica de `TestCase` via `SuiteVisitor` em `gerador_massas.py` e `gerador_cenarios_api.py`.
+- **`test_gerar_index_pages.py`:** consolidação de múltiplos `output.xml`, cálculo de métricas, listagem de planilhas `.xlsx`, galeria de screenshots e geração de `index.html` + `.nojekyll`.
 
 ### Boas Práticas Aplicadas
 
@@ -71,7 +76,7 @@ Suíte offline em **`pytest`** validando os 4 módulos de `libs/` sem depender d
 robot-test-template/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                                      # Esteira GitHub Actions (Robocop, Pytest, API e Web com Pabot)
+│       └── ci.yml                                      # Esteira GitHub Actions (Robocop, Pytest, Pabot e GitHub Pages)
 ├── args/
 │   ├── all.args                                        # Perfil para rodar todas as suítes (excluindo prerun_molde)
 │   ├── prerun_web.args                                 # Perfil --prerunmodifier da suíte Web de planilha multi-abas
@@ -79,7 +84,7 @@ robot-test-template/
 ├── libs/
 │   ├── json_payload_helper.py                          # Helper Python: overrides tipados, remoção e validação de tipos/Schema
 │   ├── gerador_cenarios_api.py                         # Pre-run modifier (SuiteVisitor) para cenários de API em .json
-│   ├── planilha_massas.py                              # Biblioteca Python pura de leitura/escrita multi-abas (com FileLock)
+│   ├── planilha_massas.py                              # Leitura/escrita multi-abas, FileLock e formatação semântica Excel
 │   ├── gerador_massas.py                               # Pre-run modifier (SuiteVisitor) para gerar testes por massa
 │   └── gerar_index_pages.py                            # Gerador do portal index.html (GitHub Pages) com relatórios e prints
 ├── resources/
@@ -224,6 +229,8 @@ O workflow [.github/workflows/ci.yml](.github/workflows/ci.yml) é disparado **m
 1. **`quality-and-unit`:** valida estilo com `robocop check` e executa os testes unitários `pytest` (Python 3.12).
 2. **`api-tests`:** roda as suítes de API em paralelo com `pabot` e publica o artefato `api-results`.
 3. **`web-tests`:** inicializa o Chromium, roda as suítes Web E2E em paralelo com `pabot` (com escrita segura via `FileLock` no `.xlsx`) e publica o artefato `web-results` contendo `report.html`, `log.html`, screenshots e as planilhas de resultado preenchidas.
-4. **`publish-pages`:** consolida todas as evidências de API e Web, executa `libs/gerar_index_pages.py` para gerar o dashboard `index.html` (com cards de métricas, links para todos os `report.html`/`log.html`, download das planilhas `.xlsx` e galeria visual dos screenshots `.png`) e publica automaticamente no **GitHub Pages** em `https://sthefanyricardo.github.io/robot-test-template/` (mesmo quando algum teste falhar, facilitando a análise das falhas).
+4. **`publish-pages`:** consolida todas as evidências de API e Web, executa `libs/gerar_index_pages.py` para gerar o dashboard `index.html` (com cards de métricas, links para todos os `report.html`/`log.html`, download das planilhas `.xlsx` formatadas e galeria para screenshots `.png` salvos em disco — além dos prints embutidos diretamente no `log.html`) e publica automaticamente no **GitHub Pages** em [sthefanyricardo.github.io/robot-test-template](https://sthefanyricardo.github.io/robot-test-template/) (mesmo quando algum teste falhar, facilitando a análise das falhas).
+
+> Todas as GitHub Actions oficiais do workflow estão atualizadas para versões nativas em **Node.js 24** (`checkout@v7`, `setup-python@v7`, `setup-node@v7`, `upload-artifact@v7`, `download-artifact@v8`, `configure-pages@v6`, `upload-pages-artifact@v5` e `deploy-pages@v5`).
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
