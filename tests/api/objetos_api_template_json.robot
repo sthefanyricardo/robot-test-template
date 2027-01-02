@@ -4,7 +4,7 @@ Documentation    Exemplo 7 (API + Test Template + DataDriver JSON):
 ...              (str, int, float, bool, list, dict aninhado e null) e aplica overrides dinâmicos
 ...              sobre um payload base, sem usar Format String ou Replace String.
 Resource         ../../resources/keywords/api/kws_objetos_api.resource
-Library          DataDriver    file=../../resources/data/api/cenarios_objetos_datadriver.json
+Library          DataDriver    file=../../resources/data/arq_json/cenarios_objetos_datadriver.json
 
 Suite Setup      Iniciar Sessao API Objetos
 Suite Teardown   Encerrar Sessao API Objetos

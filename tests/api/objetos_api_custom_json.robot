@@ -9,7 +9,7 @@ Suite Teardown   Encerrar Sessao API Objetos
 
 
 *** Variables ***
-${ARQUIVO_CENARIOS_API}    ${CURDIR}${/}..${/}..${/}resources${/}data${/}api${/}cenarios_objetos_custom.json
+${ARQUIVO_CENARIOS_API}    ${CURDIR}${/}..${/}..${/}resources${/}data${/}arq_json${/}cenarios_objetos_custom.json
 
 
 *** Test Cases ***

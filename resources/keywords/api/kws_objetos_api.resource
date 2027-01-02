@@ -5,8 +5,8 @@ Resource         ../../base_api.resource
 
 
 *** Variables ***
-${PAYLOAD_BASE_JSON}    ${CURDIR}${/}..${/}..${/}data${/}api${/}objeto_base.json
-${CENARIOS_CRUD_JSON}   ${CURDIR}${/}..${/}..${/}data${/}api${/}crud_objetos.json
+${PAYLOAD_BASE_JSON}    ${CURDIR}${/}..${/}..${/}data${/}arq_json${/}objeto_base.json
+${CENARIOS_CRUD_JSON}   ${CURDIR}${/}..${/}..${/}data${/}arq_json${/}crud_objetos.json
 
 
 *** Keywords ***

@@ -1,7 +1,7 @@
 """Pre-run modifier (SuiteVisitor) para gerar 1 Test Case por massa da aba Resumo.
 
 Uso na linha de comando:
-    robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/massa_checkout_saucedemo.xlsx -d results tests/checkout_planilha_prerun.robot
+    robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
 """
 
 from pathlib import Path
@@ -17,7 +17,7 @@ from planilha_massas import listar_massas_para_executar
 class GeradorMassas(SuiteVisitor):
     """Lê a aba Resumo da planilha e cria dinamicamente 1 Test Case por linha com executar=SIM."""
 
-    def __init__(self, caminho_planilha: str = "resources/data/massa_checkout_saucedemo.xlsx"):
+    def __init__(self, caminho_planilha: str = "resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx"):
         self.caminho_planilha = caminho_planilha
 
     def start_suite(self, suite):

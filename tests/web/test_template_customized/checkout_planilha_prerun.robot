@@ -4,8 +4,8 @@ Documentation    Exemplo 6 (Opção 2B): Leitura e escrita em planilha multi-aba
 ...              com Test Teardown gravando automaticamente resultado (${TEST STATUS}), data e tempo.
 ...
 ...              Comando para executar:
-...              robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/massa_checkout_saucedemo.xlsx -d results tests/test_template_customized/checkout_planilha_prerun.robot
-Resource         ../../../resources/keywords/we/test_template_customized/kws_checkout.resource
+...              robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
+Resource         ../../../resources/keywords/web/test_template_customized/kws_checkout.resource
 
 Suite Setup      Inicializar Planilha E Configuracoes    ${PLANILHA_ORIGEM}    ${PLANILHA_RESULTADO}
 Suite Teardown   Fechar Navegador
@@ -14,8 +14,8 @@ Test Teardown    Finalizar Execucao Da Massa
 
 
 *** Variables ***
-${PLANILHA_ORIGEM}       ${CURDIR}${/}..${/}..${/}resources${/}data${/}massa_checkout_saucedemo.xlsx
-${PLANILHA_RESULTADO}    ${CURDIR}${/}..${/}..${/}results${/}massa_checkout_resultado_prerun.xlsx
+${PLANILHA_ORIGEM}       ${CURDIR}${/}..${/}..${/}..${/}resources${/}data${/}arq_xlsx${/}massa_checkout_saucedemo.xlsx
+${PLANILHA_RESULTADO}    ${CURDIR}${/}..${/}..${/}..${/}results${/}massa_checkout_resultado_prerun.xlsx
 ${INICIO_MASSA}          ${EMPTY}
 ${ID_MASSA_ATUAL}        ${EMPTY}
 
@@ -25,7 +25,7 @@ Molde Gerado Pelo PreRunModifier
     [Tags]        prerun_molde
     [Setup]       NONE
     [Teardown]    NONE
-    Skip    Execute esta suíte com: robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/massa_checkout_saucedemo.xlsx -d results tests/test_template_customized/checkout_planilha_prerun.robot
+    Skip    Execute esta suíte com: robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
 
 
 *** Keywords ***
