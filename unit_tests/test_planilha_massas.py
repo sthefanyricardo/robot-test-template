@@ -152,3 +152,78 @@ def test_preparar_copia_sob_pabot_nao_sobrescreve_entre_workers(
 
     t01 = pm.ler_inputs_da_massa(str(destino), "T01")
     assert t01["out_worker_1"] == "preservado"
+
+
+def test_outputs_dinamicos_recebem_formatacao_verde_bordas_e_largura_automatica(planilha_temporaria: Path):
+    """Colunas criadas dinamicamente devem receber cabeçalho verde, bordas em todas as linhas e largura adequada."""
+    url_longa = "https://www.saucedemo.com/checkout-complete.html"
+    pm.gravar_outputs_da_massa(
+        str(planilha_temporaria),
+        "T01",
+        {"out_url_final": url_longa, "out_qtd_itens": "1"},
+    )
+
+    wb = openpyxl.load_workbook(planilha_temporaria)
+    try:
+        ws = wb["Parametros"]
+        col_url = 4
+        cabecalho = ws.cell(1, col_url)
+        celula_t01 = ws.cell(2, col_url)
+        celula_t02 = ws.cell(3, col_url)
+
+        assert cabecalho.value == "out_url_final"
+        assert cabecalho.fill.fgColor.rgb is not None and cabecalho.fill.fgColor.rgb.endswith(pm.COR_OUTPUT_HEADER)
+        assert cabecalho.font.bold is True
+        assert celula_t01.border.left.style == "thin"
+        assert celula_t02.border.left.style == "thin"
+        assert (ws.column_dimensions["D"].width or 0) >= len(url_longa)
+    finally:
+        wb.close()
+
+
+def test_formatar_planilha_massas_e_status_badge_no_resumo(planilha_temporaria: Path):
+    """Aba Resumo deve usar laranja no controle, verde na auditoria e badges PASS/FAIL coloridos."""
+    pm.formatar_planilha_massas(planilha_temporaria)
+    pm.gravar_resumo_execucao(str(planilha_temporaria), "T01", "PASS", "2027-01-02 10:00:00", "2.15")
+    pm.gravar_resumo_execucao(str(planilha_temporaria), "T03", "FAIL", "2027-01-02 10:00:05", "1.05", "Erro simulado")
+
+    wb = openpyxl.load_workbook(planilha_temporaria)
+    try:
+        ws_resumo = wb["Resumo"]
+        ws_env = wb["Ambiente"]
+        ws_params = wb["Parametros"]
+
+        assert ws_resumo.cell(1, 1).fill.fgColor.rgb.endswith(pm.COR_RESUMO_HEADER)
+        assert ws_resumo.cell(1, 5).fill.fgColor.rgb.endswith(pm.COR_OUTPUT_HEADER)
+        assert ws_resumo.cell(2, 5).fill.fgColor.rgb.endswith("DCFCE7")
+        assert ws_resumo.cell(4, 5).fill.fgColor.rgb.endswith("FEE2E2")
+        assert ws_env.cell(1, 1).fill.fgColor.rgb.endswith(pm.COR_AMBIENTE_HEADER)
+        assert ws_params.cell(1, 1).fill.fgColor.rgb.endswith(pm.COR_INPUT_HEADER)
+        assert ws_params.freeze_panes == "B2"
+    finally:
+        wb.close()
+
+
+def test_formatar_planilha_datadriver_separa_metadados_e_inputs(tmp_path: Path):
+    """Planilha DataDriver deve estilizar metadados em cinza-ardósia e inputs em azul sem alterar os dados."""
+    caminho = tmp_path / "datadriver.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    assert ws is not None
+    ws.title = "LoginInvalido"
+    ws.append(["*** Test Cases ***", "${username}", "${password}", "[Tags]"])
+    ws.append(["Login bloqueado", "locked_out_user", "secret_sauce", "xlsx, bloqueado"])
+    wb.save(caminho)
+
+    pm.formatar_planilha_datadriver(caminho)
+
+    wb_lido = openpyxl.load_workbook(caminho)
+    try:
+        ws_lido = wb_lido["LoginInvalido"]
+        assert ws_lido.cell(1, 1).fill.fgColor.rgb.endswith(pm.COR_META_HEADER)
+        assert ws_lido.cell(1, 2).fill.fgColor.rgb.endswith(pm.COR_INPUT_HEADER)
+        assert ws_lido.cell(1, 4).fill.fgColor.rgb.endswith(pm.COR_META_HEADER)
+        assert ws_lido.cell(2, 2).value == "locked_out_user"
+        assert ws_lido.freeze_panes == "A2"
+    finally:
+        wb_lido.close()
