@@ -2,6 +2,7 @@
 Documentation    Configurações globais do navegador e hooks de ciclo de vida das suítes e testes.
 
 Resource    ./libraries.resource
+Resource    ./paths.resource
 
 
 *** Variables ***

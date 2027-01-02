@@ -4,13 +4,8 @@ Documentation    Exemplo 5 (Opção 2A): Leitura e escrita em planilha multi-aba
 ...              na aba Parametros e auditoria (resultado, data, tempo) na aba Resumo.
 Resource         ../../../resources/keywords/web/test_template_customized/kws_checkout.resource
 
-Suite Setup      Inicializar Planilha E Configuracoes    ${PLANILHA_ORIGEM}    ${PLANILHA_RESULTADO}
+Suite Setup      Inicializar Planilha E Configuracoes    ${DATA_WEB_CHECKOUT_XLSX}    ${RESULT_WEB_CHECKOUT_FOR_XLSX}
 Suite Teardown   Fechar Navegador
-
-
-*** Variables ***
-${PLANILHA_ORIGEM}       ${CURDIR}${/}..${/}..${/}..${/}resources${/}data${/}arq_xlsx${/}massa_checkout_saucedemo.xlsx
-${PLANILHA_RESULTADO}    ${CURDIR}${/}..${/}..${/}..${/}results${/}massa_checkout_resultado_for.xlsx
 
 
 *** Test Cases ***

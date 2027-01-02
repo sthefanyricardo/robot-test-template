@@ -3,11 +3,6 @@ Documentation    Keywords modulares de teste de API REST (JSONPlaceholder) para 
 Resource         ../../../common/base_api.resource
 
 
-*** Variables ***
-${PAYLOAD_BASE_JSON}    ${CURDIR}${/}..${/}..${/}..${/}data${/}arq_json${/}objeto_base.json
-${CENARIOS_CRUD_JSON}   ${CURDIR}${/}..${/}..${/}..${/}data${/}arq_json${/}crud_objetos.json
-
-
 *** Keywords ***
 Consultar Objeto Na API
     [Documentation]    Consulta um registro existente pelo ID via GET /posts/{id} e valida o status HTTP.
@@ -38,7 +33,7 @@ Remover Objeto Criado Na API
 Criar E Validar Objeto Com Payload
     [Documentation]    Monta o payload tipado, envia POST /posts e valida ID, valores e tipos retornados.
     [Arguments]    ${overrides}    ${remove_fields}=[]    ${expected_status}=201
-    ${payload}=     Montar Payload Json    ${PAYLOAD_BASE_JSON}    ${overrides}    ${remove_fields}
+    ${payload}=     Montar Payload Json    ${DATA_API_OBJETO_BASE_JSON}    ${overrides}    ${remove_fields}
     ${response}=    Enviar Criacao De Objeto    ${payload}    ${expected_status}
     ${body}=        Set Variable    ${response.json()}
     Should Be True    ${body}[id] > 0
@@ -78,7 +73,7 @@ Executar Ciclo CRUD Completo De Objeto
 Executar Ciclo CRUD Completo Por Cenario
     [Documentation]    Carrega um cenário nomeado de crud_objetos.json e executa o ciclo CRUD completo.
     [Arguments]    ${nome_cenario}
-    ${cenario}=    Carregar Objeto Json    ${CENARIOS_CRUD_JSON}    ${nome_cenario}
+    ${cenario}=    Carregar Objeto Json    ${DATA_API_CRUD_JSON}    ${nome_cenario}
     ${body_post}=    Executar Ciclo CRUD Completo De Objeto
     ...    ${cenario}[overrides]
     ...    ${cenario}[object_id]

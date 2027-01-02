@@ -2,6 +2,7 @@
 Documentation    Configurações globais da sessão HTTP e helpers de API REST.
 
 Resource    ./libraries.resource
+Resource    ./paths.resource
 
 
 *** Variables ***
