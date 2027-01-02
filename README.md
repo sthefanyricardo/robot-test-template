@@ -25,11 +25,14 @@ Focado em **testes funcionais E2E de jornada completa de compra** (login, ordena
 
 ### 3. Testes de API REST Data-Driven com JSON Tipado (`tests/api/`)
 
-Focado em **testes automatizados de API REST** (`POST /objects` + limpeza com `DELETE /objects/{id}`) contra a API pública [restful-api.dev](https://api.restful-api.dev/objects), substituindo manipulação textual (`Format String` / `Replace String`) pelo padrão **Payload Base + Overrides Tipados + Remoção de Campos**:
+Focado em **testes automatizados de API REST** (`POST /objects`, `GET /objects/{id}` e limpeza com `DELETE /objects/{id}`) contra a API pública [restful-api.dev](https://api.restful-api.dev/objects), substituindo manipulação textual (`Format String` / `Replace String`) pelo padrão **Payload Base + Overrides Tipados + Remoção de Campos**:
 
 - Preserva **múltiplos tipos nativos JSON** (`str`, `int`, `float`, `bool`, `list`, objeto aninhado `dict` e `null`), permite alterar campos aninhados via *dot-notation* (`data.specs.ramGb`) e remover chaves dinamicamente (`remove_fields`) sem duplicar templates nem keywords.
+- **`objetos_api_suite.robot`:** `Test Template` aplicado na suíte inteira + cenário convencional com **`[Template]    NONE`** executando ciclo completo `POST → GET → DELETE`.
+- **`objetos_api_inline.robot`:** teste convencional de sucesso executado **somente 1 vez** + `[Template]` inline variando tipos de dados no mesmo arquivo.
 - **`objetos_api_template_json.robot`:** `Test Template` + `DataDriver` lendo massa diretamente em `.json` (1 Test Case independente por cenário no relatório).
-- **`objetos_api_custom_json.robot`:** mesma keyword reutilizada via `FOR` + `Run Keyword And Continue On Failure` lendo `.json` com estrutura livre.
+- **`objetos_api_custom_json.robot`:** mesma keyword reutilizada via `FOR` + `Run Keyword And Continue On Failure` lendo `.json` livre (respeitando filtro `executar: true/false`).
+- **`objetos_api_prerun_json.robot`:** geração dinâmica de **1 Test Case independente por cenário ativo do `.json`** via **`--prerunmodifier` (`SuiteVisitor`)** em Python (`gerador_cenarios_api.py`).
 
 ### Boas Práticas Aplicadas
 
@@ -60,6 +63,7 @@ robot-test-template/
 │   │       └── kws_checkout.resource               # Keywords modulares orientadas a dicionários (inputs/outputs)
 │   ├── libs/
 │   │   ├── json_payload_helper.py                  # Helper Python: overrides tipados, remoção e validação de tipos
+│   │   ├── gerador_cenarios_api.py                 # Pre-run modifier (SuiteVisitor) para cenários de API em .json
 │   │   ├── planilha_massas.py                      # Biblioteca Python pura de leitura/escrita multi-abas
 │   │   └── gerador_massas.py                       # Pre-run modifier (SuiteVisitor) para gerar testes por massa
 │   └── pages/
@@ -67,8 +71,11 @@ robot-test-template/
 │       └── checkout_page.resource                  # Locators de inventário, carrinho e checkout
 ├── tests/
 │   ├── api/
-│   │   ├── objetos_api_template_json.robot         # Exemplo 7: API Data-Driven com Test Template + DataDriver (.json)
-│   │   └── objetos_api_custom_json.robot           # Exemplo 8: API Data-Driven com JSON livre + FOR
+│   │   ├── objetos_api_suite.robot                 # Exemplo 7: API com Test Template na suíte + [Template] NONE
+│   │   ├── objetos_api_inline.robot                # Exemplo 8: API com teste de sucesso (1x) + [Template] inline
+│   │   ├── objetos_api_template_json.robot         # Exemplo 9: API Data-Driven com Test Template + DataDriver (.json)
+│   │   ├── objetos_api_custom_json.robot           # Exemplo 10: API Data-Driven com JSON livre + FOR
+│   │   └── objetos_api_prerun_json.robot           # Exemplo 11: API Data-Driven com JSON livre + --prerunmodifier
 │   ├── test_template/
 │   │   ├── login_template_suite.robot              # Exemplo 1: Test Template aplicado na suíte inteira
 │   │   ├── login_template_inline.robot             # Exemplo 2: [Template] inline misturado com teste normal
@@ -117,9 +124,12 @@ robot -d results tests/test_template_customized/checkout_planilha_for.robot
 # Exemplo 6 (Opção 2B): Planilha multi-abas gerando 1 Test Case por massa via --prerunmodifier
 robot --prerunmodifier resources/libs/gerador_massas.py:resources/data/massa_checkout_saucedemo.xlsx -d results tests/test_template_customized/checkout_planilha_prerun.robot
 
-# Exemplos 7 e 8: Testes de API REST Data-Driven com JSON tipado (DataDriver e FOR)
+# Exemplos 7 a 11: Testes de API REST Data-Driven com JSON tipado
+robot -d results tests/api/objetos_api_suite.robot
+robot -d results tests/api/objetos_api_inline.robot
 robot -d results tests/api/objetos_api_template_json.robot
 robot -d results tests/api/objetos_api_custom_json.robot
+robot --prerunmodifier resources/libs/gerador_cenarios_api.py:resources/data/api/cenarios_objetos_custom.json -d results tests/api/objetos_api_prerun_json.robot
 ```
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
