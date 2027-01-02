@@ -2,14 +2,12 @@
 
 import json
 from pathlib import Path
-import sys
 
 import pytest
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT_DIR / "resources" / "libs"))
+from resources.libs import json_payload_helper as helper
 
-import json_payload_helper as helper
+ROOT_DIR = Path(__file__).resolve().parents[2]
 
 
 BASE_JSON = ROOT_DIR / "resources" / "data" / "arq_json" / "objeto_base.json"
