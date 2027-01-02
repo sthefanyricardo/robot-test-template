@@ -6,6 +6,7 @@ venv/
 results/
 pabot_results/
 .pabotsuitenames
+pabot_manager.log
 log.html
 report.html
 output.xml
