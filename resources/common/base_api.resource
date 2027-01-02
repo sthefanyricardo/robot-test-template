@@ -1,6 +1,9 @@
 *** Settings ***
 Documentation    Configurações globais da sessão HTTP e helpers de API REST.
 
+Library    RequestsLibrary
+Library    ${EXECDIR}/resources/libs/json_payload_helper.py
+
 Resource    ${EXECDIR}/resources/common/libraries.resource
 Resource    ${EXECDIR}/resources/common/paths.resource
 
