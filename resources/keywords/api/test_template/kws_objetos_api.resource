@@ -81,7 +81,7 @@ Atualizar E Validar Objeto Existente
 Criar E Validar Objeto Com Payload Dinamico
     [Documentation]    Fluxo único reutilizável para Data-Driven: cria, valida valores/tipos e limpa o registro.
     [Arguments]    ${overrides}    ${remove_fields}    ${expected_status}=201
-    ${payload}    ${body}=    Criar E Validar Objeto Com Payload    ${overrides}    ${remove_fields}    ${expected_status}
+    ${payload}    ${body}=    Criar E Validar Objeto Com Payload    ${overrides}    ${remove_fields}    ${expected_status}    # robocop: off=VAR02
     Remover Objeto Criado Na API    ${body}[id]
     RETURN    ${body}
 

@@ -150,6 +150,14 @@ Executar E Gravar Outputs Da Massa
     ${outputs}=    Executar Fluxo De Massa Checkout    ${inputs}
     Gravar Outputs Da Massa    ${PLANILHA_TRABALHO}    ${id_massa}    ${outputs}
 
+Registrar Auditoria E Encerrar Sessao
+    [Documentation]    Calcula o tempo decorrido, grava o resumo da execução na aba Resumo e fecha o contexto.
+    [Arguments]    ${id_massa}    ${status}    ${inicio}    ${erro}=${EMPTY}
+    ${fim}=    Get Current Date
+    ${tempo}=    Subtract Date From Date    ${fim}    ${inicio}    result_format=number
+    Gravar Resumo Execucao    ${PLANILHA_TRABALHO}    ${id_massa}    ${status}    ${inicio}    ${tempo}    ${erro}
+    Encerrar Sessao
+
 Processar Uma Massa Com Auditoria
     [Documentation]    Executa uma massa com sessão isolada e registra resultado, data e tempo na aba Resumo (usado no FOR).
     [Arguments]    ${id_massa}
@@ -165,10 +173,7 @@ Processar Uma Massa Com Auditoria
         ${erro}=    Set Variable    ${msg_erro}
         Run Keyword And Continue On Failure    Fail    Massa ${id_massa} falhou: ${msg_erro}
     FINALLY
-        ${fim}=    Get Current Date
-        ${tempo}=    Subtract Date From Date    ${fim}    ${inicio}    result_format=number
-        Gravar Resumo Execucao    ${PLANILHA_TRABALHO}    ${id_massa}    ${status}    ${inicio}    ${tempo}    ${erro}
-        Encerrar Sessao
+        Registrar Auditoria E Encerrar Sessao    ${id_massa}    ${status}    ${inicio}    ${erro}
     END
 
 Executar Todas As Massas Habilitadas Da Planilha
@@ -192,13 +197,4 @@ Executar Cenario De Massa
 
 Finalizar Execucao Da Massa
     [Documentation]    Test Teardown para suíte --prerunmodifier: grava resultado, data e tempo na aba Resumo e fecha contexto.
-    ${fim}=    Get Current Date
-    ${tempo}=    Subtract Date From Date    ${fim}    ${INICIO_MASSA}    result_format=number
-    Gravar Resumo Execucao
-    ...    ${PLANILHA_TRABALHO}
-    ...    ${ID_MASSA_ATUAL}
-    ...    ${TEST STATUS}
-    ...    ${INICIO_MASSA}
-    ...    ${tempo}
-    ...    ${TEST MESSAGE}
-    Encerrar Sessao
+    Registrar Auditoria E Encerrar Sessao    ${ID_MASSA_ATUAL}    ${TEST STATUS}    ${INICIO_MASSA}    ${TEST MESSAGE}
