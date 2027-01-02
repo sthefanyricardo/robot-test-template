@@ -40,6 +40,7 @@ Focado em **testes automatizados de API REST** (`POST /posts`, `GET /posts/{id}`
 ### 4. Testes Unitários das Libs Python (`tests/unit/`)
 
 Suíte offline em **`pytest`** validando os 4 módulos de `resources/libs/` sem depender de navegador ou rede:
+
 - **`test_json_payload_helper.py`:** overrides aninhados, preservação estrita de tipos (`bool` vs `int` vs `str`), remoção de chaves, JSON Schema e filtros de cenários.
 - **`test_planilha_massas.py`:** cópia de planilha, abas chave/valor, filtro `executar=SIM/NAO`, gravação dinâmica de outputs variáveis e auditoria na aba `Resumo`.
 - **`test_prerun_modifiers.py`:** geração dinâmica de `TestCase` via `SuiteVisitor` em `gerador_massas.py` e `gerador_cenarios_api.py`.
