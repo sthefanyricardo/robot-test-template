@@ -65,10 +65,21 @@ def _obter_por_caminho(alvo: dict, caminho: str) -> tuple[bool, Any]:
     return True, cursor
 
 
-def carregar_cenarios_json(caminho_json: str) -> list:
-    """Carrega uma lista de cenários de teste de um arquivo .json com tipos nativos."""
+def carregar_cenarios_json(caminho_json: str, somente_ativos: bool = True) -> list:
+    """Carrega cenários de teste de um arquivo .json com tipos nativos (filtrando executar=false)."""
     with Path(caminho_json).open(encoding="utf-8") as arquivo:
-        return json.load(arquivo)
+        cenarios = json.load(arquivo)
+    if somente_ativos:
+        return [c for c in cenarios if c.get("executar", True)]
+    return cenarios
+
+
+def buscar_cenario_json_por_id(caminho_json: str, cenario_id: str) -> dict:
+    """Busca um cenário específico pelo campo 'id' dentro do arquivo .json."""
+    for cenario in carregar_cenarios_json(caminho_json, somente_ativos=False):
+        if str(cenario.get("id", "")).strip() == str(cenario_id).strip():
+            return cenario
+    raise ValueError(f"Cenário '{cenario_id}' não encontrado em '{caminho_json}'.")
 
 
 def montar_payload_json(caminho_base: str, overrides: Any = None, remove_fields: Any = None) -> dict:
