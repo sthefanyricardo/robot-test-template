@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import openpyxl
 import pytest
@@ -154,6 +155,11 @@ def test_preparar_copia_sob_pabot_nao_sobrescreve_entre_workers(
     assert t01["out_worker_1"] == "preservado"
 
 
+def _rgb_fundo(celula: Any) -> str:
+    """Retorna o valor RGB da cor de fundo de uma célula openpyxl como string segura."""
+    return str(celula.fill.fgColor.rgb or "")
+
+
 def test_outputs_dinamicos_recebem_formatacao_verde_bordas_e_largura_automatica(planilha_temporaria: Path):
     """Colunas criadas dinamicamente devem receber cabeçalho verde, bordas em todas as linhas e largura adequada."""
     url_longa = "https://www.saucedemo.com/checkout-complete.html"
@@ -172,10 +178,10 @@ def test_outputs_dinamicos_recebem_formatacao_verde_bordas_e_largura_automatica(
         celula_t02 = ws.cell(3, col_url)
 
         assert cabecalho.value == "out_url_final"
-        assert cabecalho.fill.fgColor.rgb is not None and cabecalho.fill.fgColor.rgb.endswith(pm.COR_OUTPUT_HEADER)
+        assert _rgb_fundo(cabecalho).endswith(pm.COR_OUTPUT_HEADER)
         assert cabecalho.font.bold is True
-        assert celula_t01.border.left.style == "thin"
-        assert celula_t02.border.left.style == "thin"
+        assert celula_t01.border.left is not None and celula_t01.border.left.style == "thin"
+        assert celula_t02.border.left is not None and celula_t02.border.left.style == "thin"
         assert (ws.column_dimensions["D"].width or 0) >= len(url_longa)
     finally:
         wb.close()
@@ -193,12 +199,12 @@ def test_formatar_planilha_massas_e_status_badge_no_resumo(planilha_temporaria: 
         ws_env = wb["Ambiente"]
         ws_params = wb["Parametros"]
 
-        assert ws_resumo.cell(1, 1).fill.fgColor.rgb.endswith(pm.COR_RESUMO_HEADER)
-        assert ws_resumo.cell(1, 5).fill.fgColor.rgb.endswith(pm.COR_OUTPUT_HEADER)
-        assert ws_resumo.cell(2, 5).fill.fgColor.rgb.endswith("DCFCE7")
-        assert ws_resumo.cell(4, 5).fill.fgColor.rgb.endswith("FEE2E2")
-        assert ws_env.cell(1, 1).fill.fgColor.rgb.endswith(pm.COR_AMBIENTE_HEADER)
-        assert ws_params.cell(1, 1).fill.fgColor.rgb.endswith(pm.COR_INPUT_HEADER)
+        assert _rgb_fundo(ws_resumo.cell(1, 1)).endswith(pm.COR_RESUMO_HEADER)
+        assert _rgb_fundo(ws_resumo.cell(1, 5)).endswith(pm.COR_OUTPUT_HEADER)
+        assert _rgb_fundo(ws_resumo.cell(2, 5)).endswith("DCFCE7")
+        assert _rgb_fundo(ws_resumo.cell(4, 5)).endswith("FEE2E2")
+        assert _rgb_fundo(ws_env.cell(1, 1)).endswith(pm.COR_AMBIENTE_HEADER)
+        assert _rgb_fundo(ws_params.cell(1, 1)).endswith(pm.COR_INPUT_HEADER)
         assert ws_params.freeze_panes == "B2"
     finally:
         wb.close()
@@ -220,9 +226,9 @@ def test_formatar_planilha_datadriver_separa_metadados_e_inputs(tmp_path: Path):
     wb_lido = openpyxl.load_workbook(caminho)
     try:
         ws_lido = wb_lido["LoginInvalido"]
-        assert ws_lido.cell(1, 1).fill.fgColor.rgb.endswith(pm.COR_META_HEADER)
-        assert ws_lido.cell(1, 2).fill.fgColor.rgb.endswith(pm.COR_INPUT_HEADER)
-        assert ws_lido.cell(1, 4).fill.fgColor.rgb.endswith(pm.COR_META_HEADER)
+        assert _rgb_fundo(ws_lido.cell(1, 1)).endswith(pm.COR_META_HEADER)
+        assert _rgb_fundo(ws_lido.cell(1, 2)).endswith(pm.COR_INPUT_HEADER)
+        assert _rgb_fundo(ws_lido.cell(1, 4)).endswith(pm.COR_META_HEADER)
         assert ws_lido.cell(2, 2).value == "locked_out_user"
         assert ws_lido.freeze_panes == "A2"
     finally:
