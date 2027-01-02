@@ -1,5 +1,6 @@
 """Testes unitários para libs/planilha_massas.py."""
 
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import openpyxl
@@ -101,3 +102,53 @@ def test_gravar_resumo_execucao_formata_tempo_e_registra_erro(planilha_temporari
     assert resumo["data_execucao"] == "2027-01-02 00:00:00"
     assert resumo["tempo_segundos"] == "1.46"
     assert resumo["mensagem_erro"] == "Timeout esperado"
+
+
+def test_gravacao_concorrente_preserva_todos_os_outputs_e_resumo(planilha_temporaria: Path):
+    """Simula múltiplos workers gravando simultaneamente na mesma planilha protegida por FileLock."""
+    tarefas = [
+        ("T01", {"out_total": "$32.39", "out_a": "valor_t01"}, "PASS", "1.10"),
+        ("T03", {"out_total": "$10.79", "out_b": "valor_t03", "out_c": "extra"}, "PASS", "0.85"),
+    ]
+
+    def _executar_worker(item):
+        id_massa, outputs, status, tempo = item
+        pm.gravar_outputs_da_massa(str(planilha_temporaria), id_massa, outputs)
+        pm.gravar_resumo_execucao(str(planilha_temporaria), id_massa, status, "2027-01-02 01:00:00", tempo)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(_executar_worker, tarefas))
+
+    t01 = pm.ler_inputs_da_massa(str(planilha_temporaria), "T01")
+    t03 = pm.ler_inputs_da_massa(str(planilha_temporaria), "T03")
+    res_t01 = pm.ler_inputs_da_massa(str(planilha_temporaria), "T01", nome_aba="Resumo")
+    res_t03 = pm.ler_inputs_da_massa(str(planilha_temporaria), "T03", nome_aba="Resumo")
+
+    assert t01["out_total"] == "$32.39"
+    assert t01["out_a"] == "valor_t01"
+    assert t03["out_total"] == "$10.79"
+    assert t03["out_b"] == "valor_t03"
+    assert t03["out_c"] == "extra"
+    assert res_t01["resultado"] == "PASS"
+    assert res_t03["resultado"] == "PASS"
+
+
+def test_preparar_copia_sob_pabot_nao_sobrescreve_entre_workers(
+    planilha_temporaria: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    """Sob PABOTEXECUTIONPOOLID, o 2º worker da mesma rodada reaproveita a cópia sem apagar outputs."""
+    destino = tmp_path / "resultado_pabot.xlsx"
+    monkeypatch.setenv("PABOTEXECUTIONPOOLID", "0")
+
+    # Worker 1 prepara a cópia e grava um output
+    pm.preparar_copia_planilha(str(planilha_temporaria), str(destino))
+    pm.gravar_outputs_da_massa(str(destino), "T01", {"out_worker_1": "preservado"})
+
+    # Worker 2 entra no Suite Setup da mesma rodada (mesmo ppid)
+    monkeypatch.setenv("PABOTEXECUTIONPOOLID", "1")
+    pm.preparar_copia_planilha(str(planilha_temporaria), str(destino))
+
+    t01 = pm.ler_inputs_da_massa(str(destino), "T01")
+    assert t01["out_worker_1"] == "preservado"
