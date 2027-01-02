@@ -63,7 +63,7 @@ Suíte offline em **`pytest`** validando os 4 módulos de `libs/` sem depender d
 - **Prevenção de falsos positivos e evidências:** fechamento e verificação `detached` do alerta de erro entre iterações e captura de screenshots (`Take Screenshot`) embutidos automaticamente no `log.html`.
 - **Qualidade de contrato (API) e confiabilidade das libs:** validação de tipos estritos + JSON Schema (Draft 2020-12) nas respostas HTTP e cobertura unitária offline em `pytest` para todas as bibliotecas Python.
 - **Padronização automática de estilo:** `.editorconfig`, `.gitattributes` (padronizando `LF`) e `robotframework-robocop` (linter `robocop check` + formatador `robocop format` configurados no `pyproject.toml`).
-- **Performance e Esteira CI/CD:** Argument Files (`args/*.args`), execução paralela com **`pabot`** (incluindo escrita concorrente segura em `.xlsx` com **`FileLock`**) e workflow do **GitHub Actions** (`.github/workflows/ci.yml`) com publicação de relatórios, screenshots e planilhas como artefatos.
+- **Performance e Esteira CI/CD:** Argument Files (`args/*.args`), execução paralela com **`pabot`** (incluindo escrita concorrente segura em `.xlsx` com **`FileLock`**), workflow do **GitHub Actions** (`.github/workflows/ci.yml`) e publicação automática de um **Portal de Evidências no GitHub Pages** (`index.html` com métricas, `report.html`, `log.html`, planilhas `.xlsx` e galeria de screenshots).
 
 ## Estrutura do Projeto
 
@@ -79,8 +79,9 @@ robot-test-template/
 ├── libs/
 │   ├── json_payload_helper.py                          # Helper Python: overrides tipados, remoção e validação de tipos/Schema
 │   ├── gerador_cenarios_api.py                         # Pre-run modifier (SuiteVisitor) para cenários de API em .json
-│   ├── planilha_massas.py                              # Biblioteca Python pura de leitura/escrita multi-abas
-│   └── gerador_massas.py                               # Pre-run modifier (SuiteVisitor) para gerar testes por massa
+│   ├── planilha_massas.py                              # Biblioteca Python pura de leitura/escrita multi-abas (com FileLock)
+│   ├── gerador_massas.py                               # Pre-run modifier (SuiteVisitor) para gerar testes por massa
+│   └── gerar_index_pages.py                            # Gerador do portal index.html (GitHub Pages) com relatórios e prints
 ├── resources/
 │   ├── common/
 │   │   ├── libraries.resource                          # Bibliotecas padrão e customizadas centralizadas
@@ -138,8 +139,9 @@ robot-test-template/
 │           └── checkout_planilha_prerun.robot          # Exemplo 6 (2B): Planilha multi-abas com --prerunmodifier
 ├── unit_tests/
 │   ├── test_json_payload_helper.py                     # Testes unitários (pytest) de payload/tipos/JSON Schema
-│   ├── test_planilha_massas.py                         # Testes unitários (pytest) de leitura/escrita multi-abas
-│   └── test_prerun_modifiers.py                        # Testes unitários (pytest) dos SuiteVisitors (--prerunmodifier)
+│   ├── test_planilha_massas.py                         # Testes unitários (pytest) de leitura/escrita multi-abas e FileLock
+│   ├── test_prerun_modifiers.py                        # Testes unitários (pytest) dos SuiteVisitors (--prerunmodifier)
+│   └── test_gerar_index_pages.py                       # Testes unitários (pytest) do gerador de portal GitHub Pages
 ├── .editorconfig                                       # Regras de indentação, UTF-8 e quebra de linha LF no editor
 ├── .gitattributes                                      # Garante normalização LF no Git para arquivos de texto
 ├── pyproject.toml                                      # Configuração de pytest, Pyrefly e Robocop (lint + format)
@@ -210,14 +212,18 @@ python -m pytest -v
 # Linter e formatador oficial do Robot Framework (Robocop 9+)
 python -m robocop check resources tests
 python -m robocop format resources tests
+
+# Gerar localmente o portal index.html de evidências (mesmo usado no GitHub Pages)
+python libs/gerar_index_pages.py results
 ```
 
-## Esteira CI (GitHub Actions)
+## Esteira CI e Portal de Evidências (GitHub Actions + GitHub Pages)
 
 O workflow [.github/workflows/ci.yml](.github/workflows/ci.yml) é disparado **manualmente** (`workflow_dispatch`, na aba **Actions** do GitHub) e por **agendamento** (`schedule`, de segunda a sexta às 06:00 BRT):
 
 1. **`quality-and-unit`:** valida estilo com `robocop check` e executa os testes unitários `pytest` (Python 3.12).
 2. **`api-tests`:** roda as suítes de API em paralelo com `pabot` e publica o artefato `api-results`.
 3. **`web-tests`:** inicializa o Chromium, roda as suítes Web E2E em paralelo com `pabot` (com escrita segura via `FileLock` no `.xlsx`) e publica o artefato `web-results` contendo `report.html`, `log.html`, screenshots e as planilhas de resultado preenchidas.
+4. **`publish-pages`:** consolida todas as evidências de API e Web, executa `libs/gerar_index_pages.py` para gerar o dashboard `index.html` (com cards de métricas, links para todos os `report.html`/`log.html`, download das planilhas `.xlsx` e galeria visual dos screenshots `.png`) e publica automaticamente no **GitHub Pages** em `https://sthefanyricardo.github.io/robot-test-template/` (mesmo quando algum teste falhar, facilitando a análise das falhas).
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
