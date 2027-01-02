@@ -1,10 +1,10 @@
 *** Settings ***
 Documentation     Exemplo 6 (Opção 2B): Leitura e escrita em planilha multi-abas com --prerunmodifier em Python.
 ...               Cada linha com executar=SIM na aba Resumo vira 1 Test Case independente no report.html,
-...               com Test Teardown gravando automaticamente resultado (${TEST STATUS}), data e tempo.
+...               com Test Teardown gravando automaticamente resultado (TEST STATUS), data e tempo.
 ...
-...               Comando para executar:
-...               robot --prerunmodifier libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
+...               Comando para executar (consulte o README.md):
+...               robot --prerunmodifier libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx ...
 
 Resource          ${EXECDIR}/resources/keywords/web/test_template_customized/kws_checkout.resource
 
@@ -19,5 +19,5 @@ Molde Gerado Pelo PreRunModifier
     [Tags]    prerun_molde
     [Setup]    NONE
     Skip
-    ...    Execute esta suíte com: robot --prerunmodifier libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx -d results tests/web/test_template_customized/checkout_planilha_prerun.robot
+    ...    Execute com --prerunmodifier libs/gerador_massas.py:resources/data/arq_xlsx/massa_checkout_saucedemo.xlsx (veja o README.md).
     [Teardown]    NONE
