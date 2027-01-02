@@ -62,6 +62,7 @@ Suíte offline em **`pytest`** validando os 4 módulos de `libs/` sem depender d
 - **Isolamento de sessão por teste (Web):** navegador aberto 1 vez por suíte (`Suite Setup`/`Teardown`) e contexto isolado por teste (`New Context` + `New Page` / `Close Context` no `Test Setup`/`Teardown`).
 - **Prevenção de falsos positivos e evidências:** fechamento e verificação `detached` do alerta de erro entre iterações e captura de screenshots (`Take Screenshot`) embutidos automaticamente no `log.html`.
 - **Qualidade de contrato (API) e confiabilidade das libs:** validação de tipos estritos + JSON Schema (Draft 2020-12) nas respostas HTTP e cobertura unitária offline em `pytest` para todas as bibliotecas Python.
+- **Padronização automática de estilo:** `.editorconfig`, `.gitattributes` (padronizando `LF`) e `robotframework-robocop` (linter `robocop check` + formatador `robocop format` configurados no `pyproject.toml`).
 
 ## Estrutura do Projeto
 
@@ -131,7 +132,9 @@ robot-test-template/
 │   ├── test_json_payload_helper.py                     # Testes unitários (pytest) de payload/tipos/JSON Schema
 │   ├── test_planilha_massas.py                         # Testes unitários (pytest) de leitura/escrita multi-abas
 │   └── test_prerun_modifiers.py                        # Testes unitários (pytest) dos SuiteVisitors (--prerunmodifier)
-├── pyproject.toml                                      # Configuração de pytest e Pyrefly (pythonpath/search-path)
+├── .editorconfig                                       # Regras de indentação, UTF-8 e quebra de linha LF no editor
+├── .gitattributes                                      # Garante normalização LF no Git para arquivos de texto
+├── pyproject.toml                                      # Configuração de pytest, Pyrefly e Robocop (lint + format)
 ├── requirements.txt
 └── README.md
 ```
@@ -185,6 +188,10 @@ robot --prerunmodifier libs/gerador_cenarios_api.py:resources/data/arq_json/cena
 
 # Testes unitários (pytest) dos helpers Python (offline, sem browser/rede)
 python -m pytest -v
+
+# Linter e formatador oficial do Robot Framework (Robocop 9+)
+python -m robocop check resources tests
+python -m robocop format resources tests
 ```
 
 Os relatórios (`report.html` e `log.html`) serão gerados na pasta `results/`.
