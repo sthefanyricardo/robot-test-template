@@ -367,7 +367,7 @@ def gravar_outputs_da_massa(
                 raise ValueError(f"Massa '{id_massa}' não encontrada na aba '{nome_aba}'.")
 
             for chave, valor in outputs.items():
-                nome_col = str(chave).strip()
+                nome_col = chave.strip()
                 eh_nova_coluna = nome_col not in cabecalhos
                 if eh_nova_coluna:
                     col_idx = ws.max_column + 1
