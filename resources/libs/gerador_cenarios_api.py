@@ -1,7 +1,7 @@
 """Pre-run modifier (SuiteVisitor) para gerar 1 Test Case por cenário ativo de um arquivo .json.
 
 Uso na linha de comando:
-    robot --prerunmodifier resources/libs/gerador_cenarios_api.py:resources/data/arq_json/cenarios_objetos_custom.json -d results tests/api/objetos_api_prerun_json.robot
+    robot --prerunmodifier resources/libs/gerador_cenarios_api.py:resources/data/arq_json/cenarios_objetos_custom.json -d results tests/api/test_template_customized/objetos_api_prerun_json.robot
 """
 
 from pathlib import Path
