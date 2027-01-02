@@ -24,13 +24,13 @@ Carregar Configuracoes Da Planilha
     Set Suite Variable       ${URLS}                     ${urls}
 
 Inicializar Planilha E Configuracoes
-    [Documentation]    Carrega configurações da planilha e reutiliza Abrir Navegador de base.resource.
+    [Documentation]    Carrega configurações da planilha e reutiliza Abrir Navegador de base_web.resource.
     [Arguments]    ${planilha_origem}    ${planilha_destino}
     Carregar Configuracoes Da Planilha    ${planilha_origem}    ${planilha_destino}
     Abrir Navegador    browser=${AMBIENTE}[browser]    headless=${AMBIENTE}[headless]
 
 Iniciar Sessao Da Planilha
-    [Documentation]    Reutiliza Iniciar Sessao de base.resource passando a URL lida do dicionário ${URLS}.
+    [Documentation]    Reutiliza Iniciar Sessao de base_web.resource passando a URL lida do dicionário ${URLS}.
     [Arguments]    ${url}=${URLS}[base_url]
     Iniciar Sessao    url=${url}
 
