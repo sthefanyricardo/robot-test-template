@@ -50,8 +50,9 @@ robot-test-template/
 │   ├── data/
 │   │   ├── api/
 │   │   │   ├── objeto_base.json                    # Payload molde tipado (str, int, float, bool, list, dict, null)
+│   │   │   ├── crud_objetos.json                   # Cenários nomeados em JSON para testes convencionais CRUD
 │   │   │   ├── cenarios_objetos_datadriver.json    # Massa JSON no formato nativo do DataDriver
-│   │   │   └── cenarios_objetos_custom.json        # Massa JSON livre para execução via FOR
+│   │   │   └── cenarios_objetos_custom.json        # Massa JSON livre para execução via FOR e --prerunmodifier
 │   │   ├── login_invalido.csv                      # Massa externa em CSV (DataDriver)
 │   │   ├── login_invalido.xlsx                     # Massa externa em Excel (DataDriver)
 │   │   └── massa_checkout_saucedemo.xlsx           # Planilha multi-abas (Resumo, Ambiente, URLs, Parametros)
