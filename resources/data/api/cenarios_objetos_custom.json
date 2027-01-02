@@ -1,7 +1,9 @@
 [
   {
     "id": "API01",
-    "nome": "Smartphone flagship com múltiplos tipos (str, int, float, bool, list, dict)",
+    "executar": true,
+    "nome": "Smartphone flagship com multiplos tipos (str, int, float, bool, list, dict)",
+    "tags": ["api", "json", "prerun", "positivo"],
     "overrides": {
       "name": "Smartphone Ultra 5G",
       "data.year": 2027,
@@ -17,7 +19,9 @@
   },
   {
     "id": "API02",
+    "executar": true,
     "nome": "Acessorio sem estoque com campo null e remocao de objeto specs",
+    "tags": ["api", "json", "prerun", "borda"],
     "overrides": {
       "name": "Cabo USB-C 2m",
       "data.price": 49.9,
@@ -30,10 +34,23 @@
   },
   {
     "id": "API03",
+    "executar": true,
     "nome": "Objeto minimo enviando bloco data como null",
+    "tags": ["api", "json", "prerun", "null"],
     "overrides": {
       "name": "Produto Somente Nome",
       "data": null
+    },
+    "remove_fields": [],
+    "expected_status": 200
+  },
+  {
+    "id": "API04",
+    "executar": false,
+    "nome": "Cenario desabilitado para demonstrar filtro executar=false",
+    "tags": ["api", "json", "ignorada"],
+    "overrides": {
+      "name": "Nao Deve Executar"
     },
     "remove_fields": [],
     "expected_status": 200
