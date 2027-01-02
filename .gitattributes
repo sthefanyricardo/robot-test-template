@@ -1,0 +1,15 @@
+# Padroniza quebras de linha LF em arquivos de texto no repositório
+* text=auto eol=lf
+
+*.robot text eol=lf
+*.resource text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+
+# Arquivos binários
+*.xlsx binary
+*.png binary
