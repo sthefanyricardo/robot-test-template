@@ -1,0 +1,38 @@
+[
+  {
+    "test_case_name": "API 404 - Consultar registro com ID numerico inexistente (999999)",
+    "tags": ["api", "negativo", "contrato", "404"],
+    "documentation": "Valida status HTTP 404 e contrato de resposta vazia para ID muito alto.",
+    "arguments": {
+      "${object_id}": 999999,
+      "${expected_status}": 404
+    }
+  },
+  {
+    "test_case_name": "API 404 - Consultar registro com ID zero (0)",
+    "tags": ["api", "negativo", "contrato", "borda", "404"],
+    "documentation": "Valida comportamento de borda para ID igual a zero.",
+    "arguments": {
+      "${object_id}": 0,
+      "${expected_status}": 404
+    }
+  },
+  {
+    "test_case_name": "API 404 - Consultar registro com ID negativo (-1)",
+    "tags": ["api", "negativo", "contrato", "borda", "404"],
+    "documentation": "Valida comportamento de borda para ID negativo.",
+    "arguments": {
+      "${object_id}": -1,
+      "${expected_status}": 404
+    }
+  },
+  {
+    "test_case_name": "API 404 - Consultar registro com ID alfanumerico invalido",
+    "tags": ["api", "negativo", "contrato", "404"],
+    "documentation": "Valida retorno 404 ao consultar um identificador textual inexistente.",
+    "arguments": {
+      "${object_id}": "id-inexistente",
+      "${expected_status}": 404
+    }
+  }
+]

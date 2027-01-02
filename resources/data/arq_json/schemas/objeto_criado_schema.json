@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ObjetoCriadoResponse",
+  "type": "object",
+  "required": ["id", "name"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data": {
+      "type": ["object", "null"],
+      "properties": {
+        "year": { "type": "integer" },
+        "price": { "type": "number" },
+        "inStock": { "type": "boolean" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "specs": { "type": "object" },
+        "discount": { "type": ["number", "null"] }
+      }
+    }
+  }
+}
