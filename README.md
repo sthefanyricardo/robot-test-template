@@ -45,7 +45,8 @@ Focado em **testes automatizados de API REST** (`POST /objects`, `GET /objects/{
 ```text
 robot-test-template/
 ├── resources/
-│   ├── base.resource                       # Configuração do navegador e hooks (Setup/Teardown)
+│   ├── base_api.resource                           # Configuração da sessão HTTP e helpers de API
+│   ├── base_web.resource                           # Configuração do navegador e hooks Web (Setup/Teardown)
 │   ├── data/
 │   │   ├── api/
 │   │   │   ├── objeto_base.json                    # Payload molde tipado (str, int, float, bool, list, dict, null)
