@@ -35,15 +35,42 @@ Remover Objeto Criado Na API
     [Arguments]    ${object_id}
     DELETE On Session    ${API_SESSION_ALIAS}    /posts/${object_id}    expected_status=200
 
-Criar E Validar Objeto Com Payload Dinamico
-    [Documentation]    Fluxo único reutilizável: monta o JSON tipado a partir do base + overrides + remoções,
-    ...                executa o POST, valida valores e tipos exatos retornados e limpa o registro criado.
-    [Arguments]    ${overrides}    ${remove_fields}    ${expected_status}=201
+Criar E Validar Objeto Com Payload
+    [Documentation]    Monta o payload tipado, envia POST /posts e valida ID, valores e tipos retornados.
+    [Arguments]    ${overrides}    ${remove_fields}=[]    ${expected_status}=201
     ${payload}=     Montar Payload Json    ${PAYLOAD_BASE_JSON}    ${overrides}    ${remove_fields}
     ${response}=    Enviar Criacao De Objeto    ${payload}    ${expected_status}
     ${body}=        Set Variable    ${response.json()}
-
     Should Be True    ${body}[id] > 0
     Validar Campos E Tipos Json    ${body}    ${overrides}    ${remove_fields}
+    RETURN    ${payload}    ${body}
+
+Consultar E Validar Objeto Existente
+    [Documentation]    Consulta um registro via GET /posts/{id} e valida se o ID retornado corresponde.
+    [Arguments]    ${object_id}    ${expected_status}=200
+    ${response}=    Consultar Objeto Na API    ${object_id}    ${expected_status}
+    Should Be Equal As Integers    ${response.json()}[id]    ${object_id}
+    RETURN    ${response.json()}
+
+Atualizar E Validar Objeto Existente
+    [Documentation]    Atualiza um registro via PUT /posts/{id} e valida campos e tipos retornados.
+    [Arguments]    ${object_id}    ${payload}    ${overrides}    ${remove_fields}=[]    ${expected_status}=200
+    ${response}=    Atualizar Objeto Na API    ${object_id}    ${payload}    ${expected_status}
+    Validar Campos E Tipos Json    ${response.json()}    ${overrides}    ${remove_fields}
+    RETURN    ${response.json()}
+
+Criar E Validar Objeto Com Payload Dinamico
+    [Documentation]    Fluxo único reutilizável para Data-Driven: cria, valida valores/tipos e limpa o registro.
+    [Arguments]    ${overrides}    ${remove_fields}    ${expected_status}=201
+    ${payload}    ${body}=    Criar E Validar Objeto Com Payload    ${overrides}    ${remove_fields}    ${expected_status}
     Remover Objeto Criado Na API    ${body}[id]
     RETURN    ${body}
+
+Executar Ciclo CRUD Completo De Objeto
+    [Documentation]    Encapsula o ciclo completo POST -> GET -> PUT -> DELETE com todas as validações.
+    [Arguments]    ${overrides}    ${object_id}=1    ${remove_fields}=[]
+    ${payload}    ${body_post}=    Criar E Validar Objeto Com Payload    ${overrides}    ${remove_fields}
+    Consultar E Validar Objeto Existente    ${object_id}
+    Atualizar E Validar Objeto Existente    ${object_id}    ${payload}    ${overrides}    ${remove_fields}
+    Remover Objeto Criado Na API    ${object_id}
+    RETURN    ${body_post}
