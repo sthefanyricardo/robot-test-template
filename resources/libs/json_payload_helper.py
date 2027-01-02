@@ -65,6 +65,17 @@ def _obter_por_caminho(alvo: dict, caminho: str) -> tuple[bool, Any]:
     return True, cursor
 
 
+def carregar_objeto_json(caminho_json: str, chave: str = "") -> Any:
+    """Lê um arquivo .json; se 'chave' for informada, retorna diretamente aquela seção do JSON."""
+    with Path(caminho_json).open(encoding="utf-8") as arquivo:
+        dados = json.load(arquivo)
+    if chave:
+        if chave not in dados:
+            raise KeyError(f"Chave '{chave}' não encontrada em '{caminho_json}'.")
+        return dados[chave]
+    return dados
+
+
 def carregar_cenarios_json(caminho_json: str, somente_ativos: bool = True) -> list:
     """Carrega cenários de teste de um arquivo .json com tipos nativos (filtrando executar=false)."""
     with Path(caminho_json).open(encoding="utf-8") as arquivo:
